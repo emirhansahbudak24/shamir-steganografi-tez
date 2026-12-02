@@ -1,0 +1,4 @@
+shadowweaver
+*.o
+ara_resim/*.png
+output_resim/*.png
