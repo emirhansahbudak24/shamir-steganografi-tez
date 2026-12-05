@@ -20,7 +20,7 @@ int* sss_polinom_uretme(int sır_byte, int esik_degeri) {
 
     // diğer katsayılar 1 ile 2000 arasında rastgele seçilir
     for (eleman_indeks = 1; eleman_indeks < esik_degeri; eleman_indeks++) {
-        polinom_elemanlari[eleman_indeks] = (rand() % 2000) + 1; 
+        polinom_elemanlari[eleman_indeks] = rand() % 256; 
     }
 
     return polinom_elemanlari;
@@ -43,14 +43,14 @@ long long int sss_polinom(int* polinom_elemanlari, int esik_degeri, int pay) {
         
         // pay % 251 değeri dıs_indeks kez çarpılarak üs alma yapılır
         for (ic_indeks = 0; ic_indeks < dıs_indeks; ic_indeks++) {
-            carpım_sonuc *= pay % 251;
+            carpım_sonuc = moduler_carpma(carpım_sonuc, pay);
         }
         // katsayı ile pay^dıs_indeks çarpılıp mod 251 alınarak toplama eklenir
-        toplam += polinom_elemanlari[dıs_indeks] * carpım_sonuc % 251; 
+        toplam = moduler_toplama(toplam, moduler_carpma(polinom_elemanlari[dıs_indeks], carpım_sonuc));
         carpım_sonuc = 1; // bir sonraki terim için çarpım 1'e sıfırlanır
     }
 
-    sifreli_sonuc = polinom_elemanlari[0] + toplam; // sabit terim (gizli bayt) ile diğer terimlerin toplamı birleştirilir
+    sifreli_sonuc = moduler_toplama(polinom_elemanlari[0], toplam); // sabit terim (gizli bayt) ile diğer terimlerin toplamı birleştirilir
 
     return sifreli_sonuc;  // sonuç mod 251'e indirgenmeden döner (sss_encode'da % 251 uygulanır)
 }

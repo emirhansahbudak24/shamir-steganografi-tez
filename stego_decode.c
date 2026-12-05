@@ -4,94 +4,87 @@
 #include "stb_image_write.h"
 #include "stego.h"
 
-// stego resmin baytlarındaki en düşük 2 bitlerden gizli resmi (payı) çıkarır
-// ve output_resim/ klasörüne PNG olarak kaydeder
-int stego_decode(const char* sonuc_resim, int indeks) {
+int stego_decode(int pay_no, int stego_gorsel_adedi, int pay_genislik, int pay_yukseklik) {
     int genislik, yukseklik, kanal;
 
-    // içine veri gizlenmiş resim yüklenir
-    unsigned char* decode_resim = stbi_load(sonuc_resim, &genislik, &yukseklik, &kanal, 0);
+    long long int pay_byte = (long long int)pay_yukseklik * pay_genislik;
 
-    // gizli resmin genişlik ve yüksekliği resmin başındaki baytlardan okunacak
-    int resim_genislik = 0;
-    int resim_yukseklik = 0;
+    unsigned char* pay = (unsigned char*)malloc(pay_byte);
 
-    // resim yüklenemediyse çıkılır
-    if(!decode_resim) {
-        printf("resim yüklenmedi\n");
-        return 1;
+    if (pay == NULL) {
+        printf("bellek ayrılmadı\n");
+        return -1;
     }
 
-    // ilk 6 baytın en düşük 2 bitleri gizli resmin genişliğini verir (sondan başa doğru okunur)
-    for(int buyuk_resim_indeks = 5; buyuk_resim_indeks >= 0; buyuk_resim_indeks--) {
-        stego_genislik_bulma(&decode_resim[buyuk_resim_indeks], &resim_genislik);
+    long long int kalan = pay_byte;
+
+    long long int konum = 0;
+
+    for (int parca_no = 1; parca_no <= stego_gorsel_adedi; parca_no++) {
+        
+        char stego_yol[100];
+        sprintf(stego_yol, "ara_resim/stego_pay%d_%d.png", pay_no, parca_no);
+
+        unsigned char* stego_gorsel = stbi_load(stego_yol, &genislik, &yukseklik, &kanal, 1);
+
+        if (!stego_gorsel) {
+            printf("stego görsel yüklenmedi: %s\n", stego_yol);
+            free(pay);
+            return -1;
+        }
+
+        long long int stego_gorsel_byte = (long long int)genislik * yukseklik;
+
+        long long int kapasite = stego_gorsel_byte / 8;
+
+        long long int parca = (kalan < kapasite) ? kalan : kapasite;
+
+        stego_cikarma(stego_gorsel, stego_gorsel_byte, &pay[konum], parca);
+
+        stbi_image_free(stego_gorsel);
+
+        konum += parca;
+        kalan -= parca;
     }
 
-    // sonraki 6 baytın en düşük 2 bitleri gizli resmin yüksekliğini verir
-    for(int buyuk_resim_indeks = 11; buyuk_resim_indeks >= 6; buyuk_resim_indeks--) {
-        stego_yukseklik_bulma(&decode_resim[buyuk_resim_indeks], &resim_yukseklik);
+    char pay_cikis_yol[100];
+    sprintf(pay_cikis_yol, "output_resim/pay%d.png", pay_no);
+    if (!stbi_write_png(pay_cikis_yol, pay_genislik, pay_yukseklik, 1, pay, pay_genislik)) {
+        printf("kaydedilemedi: %s\n", pay_cikis_yol);
+        free(pay);
+        return -1;
     }
 
-    int buyuk_resim_indeks = 12;  // ilk 12 bayt boyut bilgisidir, gizli resmin baytları indeks 12'den itibaren okunur
+    free(pay);
+    return 0;
+}
 
-    long int gizli_resim_toplam_byte = resim_genislik * resim_yukseklik * 3;  // gizli resmin toplam bayt sayısı (3 kanal)
 
-    long int decode_resim_toplam_byte = genislik * yukseklik * 3;  // stego resmin toplam bayt sayısı
+void stego_gizli_resim_bulma(unsigned char* decode_resim, unsigned char* gizli_resim, int okuma_sirasi) {
+    int bitler = *decode_resim & BIT_MASKESI;                     // son 1 biti al
+    *gizli_resim |= (bitler << (okuma_sirasi * BIT_SAYISI));      
+}
 
-    unsigned char* gizli_resim = (unsigned char*)malloc(gizli_resim_toplam_byte);  // çıkarılan gizli resmin baytları burada tutulur
+int stego_cikarma(unsigned char* stego_gorsel,long stego_byte, unsigned char* gizli_veri, long gizli_byte) {
+    long long int kapasite = stego_byte / 8;
 
-    // bellek ayrılamadıysa çıkılır
-    if(!gizli_resim) {
-        printf("malloc oluşturma başarısız\n");
-        return 1;
-    }
+    long long int stego_gorsel_indeks = 0;
 
-    // gizli resmin her baytı, stego resmin 4 baytından okunan 2'şer bitle oluşturulur
-    for(int gizli_resim_indeks = 0; gizli_resim_indeks < gizli_resim_toplam_byte; gizli_resim_indeks++) {
+    if (gizli_byte > kapasite) return -1;
 
-        gizli_resim[gizli_resim_indeks] = 0;
+    for (int i = 0; i < gizli_byte; i++) {
 
-        // 4 okuma x 2 bit = 1 bayt
-        for(int i = 0; i < 4; i++) {
-            if(buyuk_resim_indeks < decode_resim_toplam_byte) {
-                stego_gizli_resim_bulma(&decode_resim[buyuk_resim_indeks], &gizli_resim[gizli_resim_indeks], i);
-                buyuk_resim_indeks++;
-            }else {
-                return 1;  // stego resimde okunacak yeterli bayt kalmadıysa çıkılır
-            }
+        gizli_veri[i] = 0;
+
+        for (int j = 0; j < 8; j++) {
+            stego_gizli_resim_bulma(&stego_gorsel[stego_gorsel_indeks], &gizli_veri[i], j);
+            stego_gorsel_indeks++;
         }
     }
-
-    // çıkarılan resim output_resim/pay<indeks>.png olarak kaydedilir
-    char sonuc_yol[100];
-    sprintf(sonuc_yol, "output_resim/pay%d.png", indeks);
-    stbi_write_png(sonuc_yol, resim_genislik, resim_yukseklik, 3, gizli_resim, resim_genislik * 3);
-
-    // ayrılan bellekler serbest bırakılır
-    free(gizli_resim);
-    stbi_image_free(decode_resim);
 
     return 0;
 }
 
-// baytın en düşük 2 bitini genişliğe ekler (genişlik 2 bit sola kaydırılıp 2 bit eklenir)
-void stego_genislik_bulma(unsigned char* decode_resim, int* resim_genislik) {
-    int iki_bit = *decode_resim & 3;
-    *resim_genislik = *resim_genislik << 2;
-    *resim_genislik = *resim_genislik | iki_bit;
-}
 
-// baytın en düşük 2 bitini yüksekliğe ekler (yükseklik 2 bit sola kaydırılıp 2 bit eklenir)
-void stego_yukseklik_bulma(unsigned char* decode_resim, int* resim_yukseklik) {
-    int iki_bit = *decode_resim & 3;
-    *resim_yukseklik = *resim_yukseklik << 2;
-    *resim_yukseklik = *resim_yukseklik | iki_bit;
-}
-
-// baytın en düşük 2 bitini okuma_sirasi'na göre gizli baytın ilgili konumuna yazar
-void stego_gizli_resim_bulma(unsigned char* decode_resim, unsigned char* gizli_resim, int okuma_sirasi) {
-    int iki_bit = *decode_resim & 3;  
-    *gizli_resim |= (iki_bit << (okuma_sirasi * 2)); // 2 bit, okuma_sirasi * 2 kadar sola kaydırılıp gizli baytın ilgili bitlerine eklenir
-}
 
 

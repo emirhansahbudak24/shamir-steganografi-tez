@@ -13,20 +13,17 @@ int sss_encode(const char* sss_resim_yol, int esik_degeri, int pay_sayisi) {
 
     int genislik, yukseklik, kanal;
     
-    unsigned char* sss_resim = stbi_load(sss_resim_yol, &genislik, &yukseklik, &kanal, 0);  // gizli resim yüklenir
+    unsigned char* sss_resim = stbi_load(sss_resim_yol, &genislik, &yukseklik, &kanal, 1);  // gizli resim yüklenir
  
     // resim yüklenemediyse çıkılır
     if (!sss_resim) {
         printf("resim yüklenmedi\n");
         return 1;
     }
+
+    kanal = 1;
     
     long long int sss_resim_toplam_byte = genislik * yukseklik * kanal;   // gizli resmin toplam bayt sayısı
-
-    // 250'den büyük bayt değerleri 250 yapılır (değerler 0-250 aralığında kalsın)
-    for (int i = 0; i < sss_resim_toplam_byte; i++) {
-        if (sss_resim[i] > 250) sss_resim[i] = 250;
-    }
 
     // tüm payların baytları art arda burada tutulur (her pay sss_resim_toplam_byte uzunluğunda)
     unsigned char* pay_resim = (unsigned char*)malloc(pay_sayisi * sss_resim_toplam_byte);
@@ -53,12 +50,11 @@ int sss_encode(const char* sss_resim_yol, int esik_degeri, int pay_sayisi) {
 
         // polinom, her pay için x = pay_indeks + 1 noktasında hesaplanır (mod 251)
         for (pay_indeks = 0; pay_indeks < pay_sayisi; pay_indeks++) {
-            pay_resim[pay_indeks * sss_resim_toplam_byte + byte_indeks] = sss_polinom(polinom_elemanlari, esik_degeri, pay_indeks + 1) % 251;
+            pay_resim[pay_indeks * sss_resim_toplam_byte + byte_indeks] = sss_polinom(polinom_elemanlari, esik_degeri, pay_indeks + 1);
         }
         
         free(polinom_elemanlari);  // bu baytın polinomu için ayrılan bellek serbest bırakılır
     }
-
 
     // her pay ayrı bir PNG dosyası olarak kaydedilir
     for (pay_indeks = 0; pay_indeks < pay_sayisi; pay_indeks++) {

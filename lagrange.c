@@ -61,17 +61,17 @@ int lagrange_interpolasyon(int* xler, int* yler, int esik_degeri) {
 
         // Mod 251'de bölme yoktur, bölmek yerine modüler tersle çarpılır.
         // Ters, Fermat küçük teoremiyle (payda^249 mod 251) bulunur.
-        int payda_ters = moduler_ters(payda, 251);
+        int payda_ters = moduler_ters(payda, 256);
 
         // L_i(0) = pay / payda  (mod 251)
         sonuc = moduler_carpma(pay, payda_ters);
 
         // Bu noktanın katkısı: y_i * L_i(0)
-        toplam += moduler_carpma(yler[hedef_indeks], sonuc);
+        toplam = moduler_toplama(toplam, moduler_carpma(yler[hedef_indeks], sonuc));
     }
 
     // Toplam, en sonda bir kez mod 251'e indirgenir; sonuç gizli bayttır (f(0))
-    sır = toplam % 251;
+    sır = toplam;
 
     return sır;
 } 

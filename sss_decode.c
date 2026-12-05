@@ -14,7 +14,11 @@ int sss_decode(int esik_degeri) {
     printf("1.pay görselin yolunu giriniz: ");
     scanf("%s",dosya_adi);
 
-    unsigned char* pay = stbi_load(dosya_adi, &genislik, &yukseklik, &kanal, 0);
+    unsigned char* pay = stbi_load(dosya_adi, &genislik, &yukseklik, &kanal, 1);
+
+    if (!pay) { printf("pay görseli açılamadı: %s\n", dosya_adi); return 1; }
+
+    kanal = 1;
 
     long long int toplam_byte = genislik * yukseklik * kanal;   // bir resimdeki toplam bayt sayısı
 
@@ -36,7 +40,14 @@ int sss_decode(int esik_degeri) {
         printf("%d.pay görselin yolunu giriniz: ",pay_indeks + 1);
         scanf("%s",dosya_adi);
 
-        pay = stbi_load(dosya_adi, &genislik, &yukseklik, &kanal, 0);
+        pay = stbi_load(dosya_adi, &genislik, &yukseklik, &kanal, 1);
+
+        if (!pay) {                                              
+            printf("pay görseli açılamadı: %s\n", dosya_adi);    
+            free(girdi_gorseller);                               
+            free(sonuc_gorsel);                                  
+            return 1;                                            
+        }  
 
         for (long long int byte = 0; byte < toplam_byte; byte++) {
             girdi_gorseller[pay_indeks * toplam_byte + byte] = pay[byte];

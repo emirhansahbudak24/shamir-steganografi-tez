@@ -3,107 +3,127 @@
 #include "stb_image.h"
 #include "stb_image_write.h"
 #include "stego.h"
+#include "psnr.h"
 #include <string.h>
 
-// küçük resmi (payı) büyük resmin (kapak) baytlarının en düşük 2 bitlerine gömer
-// ve ara_resim/ klasörüne PNG olarak kaydeder.
-// 1 ile biten değişkenler küçük resmin, 2 ile bitenler büyük resmin bilgileridir
-int stego_encode(const char* kucuk_resim_yol, const char* buyuk_resim_yol, int indeks) {
+int stego_encode(const char* pay_yol, int pay_no, int ilk_tasiyici_no, int* pay_genislik, int* pay_yukseklik) {
     int genislik1, yukseklik1, kanal1;
     int genislik2, yukseklik2, kanal2;
+ 
+    unsigned char* gizli_veri = stbi_load(pay_yol, &genislik1, &yukseklik1, &kanal1, 1); 
 
-    int buyuk_resim_indeks = 0;  // büyük resimde şu an yazılan bayt konumu
-
-    // gömülecek küçük resim (pay) yüklenir
-    unsigned char* kucuk_resim = stbi_load(kucuk_resim_yol, &genislik1, &yukseklik1, &kanal1, 0); 
-
-    // kapak olarak kullanılacak büyük resim yüklenir
-    unsigned char* buyuk_resim = stbi_load(buyuk_resim_yol, &genislik2, &yukseklik2, &kanal2, 0); 
-
-    // gömme sırasında değer kaydırıldığı için genişlik ve yüksekliğin kopyaları kullanılır
-    int kopya_genislik = genislik1;
-    int kopya_yukseklik = yukseklik1;
-
-    // resimlerden biri yüklenemediyse çıkılır
-    if(!kucuk_resim || !buyuk_resim) {
-        printf("resimler yüklenmedi\n");
-        return 1;
+    if (!gizli_veri) {
+        printf("gizli veri yüklenmedi\n");
+        return -1;
     }
 
-    // iki resim de 3 kanallı (RGB) olmalı
-    if(kanal1 != 3 || kanal2 != 3) {
-        printf("resimler RBG ye uymuyor\n");
-        stbi_image_free(kucuk_resim);
-        stbi_image_free(buyuk_resim);
-        return 1;
+    *pay_genislik = genislik1;
+    *pay_yukseklik = yukseklik1;
+
+    long long int gizli_veri_byte = (long)genislik1 * yukseklik1;
+
+    long long int kalan = gizli_veri_byte;
+
+    long long int konum = 0;
+
+    int tasiyici_adedi = 0;
+
+    while (kalan > 0) {
+
+        char tasiyici_yol[100];
+        sprintf(tasiyici_yol, "input_resim/tasiyici512/tasiyici_gorsel%d.png", ilk_tasiyici_no + tasiyici_adedi);
+
+
+        unsigned char* tasiyici_gorsel = stbi_load(tasiyici_yol, &genislik2, &yukseklik2, &kanal2, 1); 
+
+        if (!tasiyici_gorsel) {
+            printf("taşıyıcı görsel yüklenmedi: %s\n", tasiyici_yol);
+            stbi_image_free(gizli_veri);
+            return -1;
+        }
+
+        long long int tasiyici_gorsel_byte = (long)genislik2 * yukseklik2;
+
+        long long int kapasite = tasiyici_gorsel_byte / 8;
+
+        long long int parca = (kalan < kapasite) ? kalan : kapasite;
+
+        unsigned char* orijinal_tasiyici = malloc(tasiyici_gorsel_byte);
+
+        if (!orijinal_tasiyici) {
+            printf("bellek ayrılmadı\n");
+            stbi_image_free(tasiyici_gorsel);
+            stbi_image_free(gizli_veri);
+            return -1;
+        }
+
+        memcpy(orijinal_tasiyici, tasiyici_gorsel, tasiyici_gorsel_byte);
+
+        long long int degisen = stego_gomme(tasiyici_gorsel, tasiyici_gorsel_byte, &gizli_veri[konum], parca);
+
+        double doluluk = (8.0 * parca) / tasiyici_gorsel_byte;
+
+        double olculen = psnr_hesapla(orijinal_tasiyici, tasiyici_gorsel, tasiyici_gorsel_byte);
+
+        double beklenen = beklenen_psnr(doluluk);
+
+        free(orijinal_tasiyici);
+
+        char stego_yol[100];
+        sprintf(stego_yol, "ara_resim/stego_pay%d_%d.png", pay_no, tasiyici_adedi + 1);
+
+        if (!stbi_write_png(stego_yol, genislik2, yukseklik2, 1, tasiyici_gorsel, genislik2)) {
+            printf("kaydedilemedi: %s\n", stego_yol);
+            stbi_image_free(tasiyici_gorsel);
+            stbi_image_free(gizli_veri);
+            return -1;
+        }
+        printf("pay %d, parça %d: %lld bayt -> %s (değişen piksel: %lld, doluluk %.3f, PSNR %.2f dB / beklenen %.2f dB)\n",
+            pay_no, tasiyici_adedi + 1, parca, tasiyici_yol, degisen, doluluk, olculen, beklenen);   
+        
+        stbi_image_free(tasiyici_gorsel);
+
+        konum += parca; 
+        kalan -= parca;
+        tasiyici_adedi++;
     }
 
-    // küçük resmin toplam bayt sayısı
-    long int kucuk_resim_toplam_byte = genislik1 * yukseklik1 * kanal1;
+    stbi_image_free(gizli_veri);
+    return tasiyici_adedi;
+}
 
-    // kapasite kontrolü: 12 bayt boyut bilgisi + küçük resmin her baytı için 4 bayt gerekir
-    if(12 + kucuk_resim_toplam_byte * 4 > genislik2 * yukseklik2 * kanal2) {
-        printf("saklanacak resim büyük olamaz\n");
-        return 1;
-    }
 
-    // genişlik, büyük resmin ilk 6 baytının en düşük 2 bitlerine yazılır (6 x 2 = 12 bit)
-    for(int k = 0; k < 6; k++) {
-        stego_genislik_gomme(&buyuk_resim[buyuk_resim_indeks], &kopya_genislik);
-        buyuk_resim_indeks++;
-    }
+void stego_resim_gomme(unsigned char* buyuk_resim, unsigned char* kucuk_resim) {
+    int bitler = *kucuk_resim & BIT_MASKESI;
+    *buyuk_resim = *buyuk_resim & (255 - BIT_MASKESI);
+    *buyuk_resim = *buyuk_resim | bitler;
+    *kucuk_resim >>= BIT_SAYISI;
+}
 
-    // yükseklik de sonraki 6 bayta aynı şekilde yazılır
-    for(int k = 0; k < 6; k++) {
-        stego_yukseklik_gomme(&buyuk_resim[buyuk_resim_indeks], &kopya_yukseklik);
-        buyuk_resim_indeks++;
-    }
+long stego_gomme(unsigned char* tasiyici_gorsel, long tasiyici_byte, const unsigned char* gizli_veri, long gizli_byte) {
+    long long int kapasite = tasiyici_byte / 8;
 
-    // küçük resmin her baytı, büyük resmin 4 baytına 2'şer bit olarak gömülür
-    for(int i = 0; i < kucuk_resim_toplam_byte; i++) {
-        for(int k = 1; k <= 4; k++) {
-            stego_resim_gomme(&buyuk_resim[buyuk_resim_indeks], &kucuk_resim[i]);
-            buyuk_resim_indeks++;
+    long long int tasiyici_gorsel_indeks = 0;
+
+    long int degisen = 0;
+    
+    if (gizli_byte > kapasite) return -1;
+
+    for (long int i = 0; i < gizli_byte; i++) {
+        unsigned char kopya_gizli_veri = gizli_veri[i];
+        for (int j = 1; j <= 8; j++) {
+            unsigned char eski = tasiyici_gorsel[tasiyici_gorsel_indeks];
+            
+            stego_resim_gomme(&tasiyici_gorsel[tasiyici_gorsel_indeks], &kopya_gizli_veri);
+
+            if (tasiyici_gorsel[tasiyici_gorsel_indeks] != eski) {
+                degisen++;
+            }
+            tasiyici_gorsel_indeks++;
         }
     }
 
-    // stego resim ara_resim/sifrelenmis_gorsel<indeks>.png olarak kaydedilir
-    char sonuc_yol[100];
-    sprintf(sonuc_yol, "ara_resim/sifrelenmis_gorsel%d.png", indeks);
-    stbi_write_png(sonuc_yol, genislik2, yukseklik2, kanal2, buyuk_resim, genislik2 * kanal2);
-
-    // ayrılan bellekler serbest bırakılır
-    stbi_image_free(kucuk_resim);
-    stbi_image_free(buyuk_resim);
-
-    return 0;
+    return degisen;
 }
-
-// küçük resim baytının en düşük 2 bitini büyük resim baytının en düşük 2 bitine yazar
-void stego_resim_gomme(unsigned char* buyuk_resim, unsigned char* kucuk_resim) {
-    int iki_bit = *kucuk_resim & 3;
-    *buyuk_resim = *buyuk_resim & 252;
-    *buyuk_resim = *buyuk_resim | iki_bit;
-    *kucuk_resim >>= 2;
-}
-
-// genişliğin en düşük 2 bitini büyük resim baytının en düşük 2 bitine yazar
-void stego_genislik_gomme(unsigned char* buyuk_resim, int* genislik_and) {
-    int iki_bit = *genislik_and & 3;
-    *buyuk_resim = *buyuk_resim & 4092;  // büyük resim baytının en düşük 2 biti temizlenir
-    *buyuk_resim = *buyuk_resim | iki_bit;
-    *genislik_and >>= 2; // sıradaki 2 bit için küçük resim baytı 2 bit sağa kaydırılır
-}
-
-// yüksekliğin en düşük 2 bitini büyük resim baytının en düşük 2 bitine yazar
-void stego_yukseklik_gomme(unsigned char* buyuk_resim, int* yukseklik_and) {
-    int iki_bit = *yukseklik_and & 3;
-    *buyuk_resim = *buyuk_resim & 4092;
-    *buyuk_resim = *buyuk_resim | iki_bit;
-    *yukseklik_and >>= 2;
-}
-
-
-
 
 

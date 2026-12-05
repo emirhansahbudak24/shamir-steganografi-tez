@@ -7,52 +7,68 @@
 #include "psnr.h"
 #include <math.h>
 
-// orijinal resim ile sss_decode sonucu resmi karşılaştırıp PSNR değerini hesaplar
-int psnr() {
-    // 1 ile biten değişkenler orijinal resmin, 2 ile bitenler stego_resim'in bilgileri
+int psnr(const char* yol1, const char* yol2) {
     int genislik1, yukseklik1, kanal1;
     int genislik2, yukseklik2, kanal2;
-    double psnr_degeri;
+    
+    unsigned char* goruntu1 = stbi_load(yol1, &genislik1, &yukseklik1, &kanal1, 1);
 
-    // orijinal resim yüklenir
-    unsigned char* orijinal_resim = stbi_load("input_resim/mona_lisa.jpg", &genislik1, &yukseklik1, &kanal1, 0);
+    unsigned char* goruntu2 = stbi_load(yol2, &genislik2, &yukseklik2, &kanal2, 1);
 
-    // karşılaştırılacak resim (sss_decode çıktısı) yüklenir
-    unsigned char* stego_resim = stbi_load("output_resim/sss_decode_image.png", &genislik2, &yukseklik2, &kanal2, 0);
-
-    // resimlerden biri yüklenemediyse çıkılır
-    if(!orijinal_resim || !stego_resim) {
-        printf("resimler yüklenmedi\n");
+    if (!goruntu1 || !goruntu2) {
+        printf("görseller yüklenmedi\n");
+        if (goruntu1) stbi_image_free(goruntu1);
+        if (goruntu2) stbi_image_free(goruntu2);
         return 1;
     }
 
-    // genişlik, yükseklik veya kanal sayısı farklıysa karşılaştırma yapılamaz
-    if(genislik1 != genislik2 || yukseklik1 != yukseklik2 || kanal1 != kanal2) {
-        printf("resimler aynı boyutta değil\n");
+    if(genislik1 != genislik2 || yukseklik1 != yukseklik2) {
+        printf("görseller aynı boyutta değil\n");
+        stbi_image_free(goruntu1);
+        stbi_image_free(goruntu2);
         return 1;
     }
 
-    long int toplam_byte = genislik1 * yukseklik1 * kanal1;  // resimdeki toplam bayt sayısı
+    long int toplam_byte = (long int)genislik1 * yukseklik1; 
 
-    psnr_degeri = 10 * log10((255.0 * 255.0) / mse(orijinal_resim, stego_resim, toplam_byte));   // PSNR = 10 * log10(255^2 / MSE)
+    double mse_degeri = mse(goruntu1, goruntu2, toplam_byte);
 
-    printf("PSNR = %f\n", psnr_degeri);
+    double psnr_degeri = psnr_hesapla(goruntu1, goruntu2, toplam_byte);
+
+    printf("MSE = %f\n", mse_degeri);
+
+    if (isinf(psnr_degeri)) {
+        printf("PSNR = sonsuz (görseller birebir aynı)\n");
+    } else {
+        printf("PSNR = %.2f dB\n", psnr_degeri);
+    }
+
+    stbi_image_free(goruntu1);
+    stbi_image_free(goruntu2);
 
     return 0;
 }
 
-// iki resim arasındaki ortalama kare hatasını (MSE) hesaplar
-double mse(unsigned char* orijinal_resim, unsigned char* stego_resim, long int toplam_byte) {
+double psnr_hesapla(unsigned char* goruntu1, unsigned char* goruntu2, long int byte_sayi) {
+    double mse_degeri = mse(goruntu1, goruntu2, byte_sayi);
+    if (mse_degeri == 0) return INFINITY;
+    return 10 * log10((255.0 * 255.0) / mse_degeri);
+}
+
+double beklenen_psnr(double doluluk_orani) {
+    return 10 * log10((255.0 * 255.0) / (0.5 * doluluk_orani));
+}
+
+double mse(unsigned char* goruntu1, unsigned char* goruntu2, long int toplam_byte) {
     long int i;
     double sonuc, fark, toplam = 0.0;
-
-    // her baytın farkının karesi toplama eklenir
+    
     for(i = 0; i < toplam_byte; i++) {
-        fark = (double)orijinal_resim[i] - (double)stego_resim[i];
+        fark = (double)goruntu1[i] - (double)goruntu2[i];
         toplam += fark * fark;
     }
 
-    sonuc = toplam / toplam_byte;   // toplam, bayt sayısına bölünerek ortalama alınır
+    sonuc = toplam / toplam_byte;   
     return sonuc;
 }
 
