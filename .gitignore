@@ -1,4 +1,12 @@
+# derlenmiş programlar
 shadowweaver
+karsilastir
+testler/aritmetik_test
+testler/sss_test
+testler/stego_test
 *.o
+*.exe
+
+# programın ürettiği ara ve çıktı görselleri
 ara_resim/*.png
 output_resim/*.png
