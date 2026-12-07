@@ -1,0 +1,4 @@
+# GitHub dil istatistiği: .h dosyaları C sayılsın, dış kütüphaneler istatistiğe girmesin
+*.h linguist-language=C
+stb_image.h linguist-vendored
+stb_image_write.h linguist-vendored
