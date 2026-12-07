@@ -4,6 +4,7 @@
 #include "stb_image.h"
 #include "stego.h"
 #include "sss.h"
+#include "hibrit.h"
 #include "psnr.h"
 #include "menu.h"
 
@@ -22,7 +23,9 @@ void menu() {
     printf("(3) Stegonografi Decryption\n");
     printf("(4) Secret Sharing Decryption\n");
     printf("(5) PSNR\n");
-    printf("(6) Exit\n");
+    printf("(6) Hibrit Encryption (AES-256 + SSS)\n");
+    printf("(7) Hibrit Decryption\n");
+    printf("(8) Exit\n");
 
     int secim;
 
@@ -30,12 +33,15 @@ void menu() {
 
     int pay_genislik = 0, pay_yukseklik = 0, pay_basina_tasiyici = 0;
 
+    int hibrit_esik = 0, hibrit_pay_sayisi = 0;
+    int hibrit_genislik = 0, hibrit_yukseklik = 0;
+
     while (1) {
 
         printf("Bir seçim yapınız: ");
         scanf("%d",&secim);
 
-        if (secim == 6) {
+        if (secim == 8) {
             printf("çıkış yapılıyor...\n");
             break;
         }
@@ -113,6 +119,78 @@ void menu() {
                 printf("2.görselin yolunu giriniz (örn. stego ya da kurtarılan görsel): ");
                 scanf("%s", yol2);
                 psnr(yol1, yol2);
+                break;
+            }
+
+            case 6: {
+                char hibrit_gizli_yol[100];
+                int n, k;
+                unsigned int tohum; 
+                printf("şifrelenecek gizli görselin yolunu giriniz: ");
+                scanf("%s", hibrit_gizli_yol);
+                printf("anahtar kaç paya bölünsün (n): ");
+                scanf("%d", &n);
+                printf("kaç pay bir araya gelince anahtar oluşsun (k): ");
+                scanf("%d", &k);
+                printf("tohum (aynı tohum = aynı anahtar): ");
+                scanf("%u", &tohum);
+
+                if (k < 1 || k > n || n > 255) {
+                    printf("geçersiz değerler: 1 <= k <= n <= 255 olmalı\n");
+                    break;
+                }
+
+                srand(tohum);
+                int sifreli_adet;
+                int toplam = hibrit_encode(hibrit_gizli_yol, k, n, 1, &hibrit_genislik, &hibrit_yukseklik, &sifreli_adet);
+
+                if (toplam < 0) {
+                    printf("hibrit gömme başarısız\n");
+                    hibrit_pay_sayisi = 0;
+                    break;
+                }
+
+                hibrit_esik = k;
+                hibrit_pay_sayisi = n;
+                printf("toplam kullanılan taşıyıcı: %d\n", toplam);
+
+                break;
+            }
+
+            case 7: {
+                if (hibrit_pay_sayisi == 0) {
+                    printf("önce 6. adımı çalıştırınız\n");
+                    break;
+                }
+
+                int adet;
+                printf("kaç anahtar payı kullanılacak: (eşik: %d, toplam: %d): ", hibrit_esik, hibrit_pay_sayisi);
+                scanf("%d", &adet);
+
+                if (adet < 1 || adet > hibrit_pay_sayisi) {
+                    printf("geçersiz sayı: 1 ile %d arasında olmalı\n", hibrit_pay_sayisi);
+                    break;
+                }
+
+                if (adet < hibrit_esik) {
+                    printf("uyarı: eşikten az pay, görsel çözülemeyecek\n");
+                }
+
+                int secilen[255];
+                int gecerli = 1;
+
+                for (int i = 0; i < adet; i++) {
+                    printf("%d.pay numarası (1 - %d): ", i + 1, hibrit_pay_sayisi);
+                    scanf("%d", &secilen[i]);
+                    if (secilen[i] < 1 || secilen[i] > hibrit_pay_sayisi) {
+                        printf("geçersiz pay numarası\n");
+                        gecerli = 0;
+                        break;
+                    }
+                }
+                if (!gecerli) break;
+                hibrit_decode(secilen, adet, hibrit_genislik, hibrit_yukseklik, "output_resim/hibrit_kurtarilan.png");
+                
                 break;
             }
             
