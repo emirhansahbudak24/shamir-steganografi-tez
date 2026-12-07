@@ -1,12 +1,10 @@
-# derlenmiş programlar
+# derlenmiş programlar (make ile yeniden üretilir)
 shadowweaver
 karsilastir
-testler/aritmetik_test
-testler/sss_test
-testler/stego_test
+testler/*_test
 *.o
 *.exe
 
-# programın ürettiği ara ve çıktı görselleri
-ara_resim/*.png
-output_resim/*.png
+# programın ürettiği görseller (make klasorler klasörleri yeniden oluşturur)
+ara_resim/
+output_resim/
