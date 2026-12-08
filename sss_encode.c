@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
 #include "stb_image.h"
 #include "stb_image_write.h"
 #include "sss.h"
@@ -9,8 +8,6 @@
 // esik_degeri kadar pay bir araya gelince resim geri elde edilir.
 // Paylar ara_resim/ klasörüne PNG olarak kaydedilir.
 int sss_encode(const char* sss_resim_yol, int esik_degeri, int pay_sayisi) {
-    srand(time(NULL));   // polinomun rastgele katsayıları için rastgele sayı üreteci başlatılır
-
     int genislik, yukseklik, kanal;
     
     unsigned char* sss_resim = stbi_load(sss_resim_yol, &genislik, &yukseklik, &kanal, 1);  // gizli resim yüklenir
@@ -48,7 +45,7 @@ int sss_encode(const char* sss_resim_yol, int esik_degeri, int pay_sayisi) {
         // gizli bayt sabit terim olacak şekilde polinomun katsayıları üretilir
         int* polinom_elemanlari = sss_polinom_uretme(sss_resim[byte_indeks], esik_degeri);
 
-        // polinom, her pay için x = pay_indeks + 1 noktasında hesaplanır (mod 251)
+        // polinom, her pay için x = pay_indeks + 1 noktasında hesaplanır (GF(2^8))
         for (pay_indeks = 0; pay_indeks < pay_sayisi; pay_indeks++) {
             pay_resim[pay_indeks * sss_resim_toplam_byte + byte_indeks] = sss_polinom(polinom_elemanlari, esik_degeri, pay_indeks + 1);
         }

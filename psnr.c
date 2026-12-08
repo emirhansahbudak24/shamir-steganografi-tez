@@ -72,4 +72,52 @@ double mse(unsigned char* goruntu1, unsigned char* goruntu2, long int toplam_byt
     return sonuc;
 }
 
+double ber_hesapla(const unsigned char* orijinal, const unsigned char* gelen, long byte_sayisi) {
+    if (byte_sayisi <= 0) return 0.0;    // sıfıra bölmeyi engeller
+
+    long hatali_bit = 0;
+
+    for (long i = 0; i < byte_sayisi; i++) {
+        // 1) XOR: iki baytta farklı olan bitler 1 olur
+        unsigned char fark = orijinal[i] ^ gelen[i];
+
+        // 2) farktaki 1'leri say
+        for (int j = 0; j < 8; j++) {
+            if ((fark >> j) & 1) hatali_bit++;
+        }
+    }
+
+    // 3) oran: hatalı bit / toplam bit
+    return (double)hatali_bit / (8.0 * byte_sayisi);
+}
+
+int kurtarma_olc(const char* orijinal_yol, const char* kurtarilan_yol, double* ber, double* psnr_db, long* farkli_bayt) {
+    int g1, y1, k1, g2, y2, k2;
+
+    unsigned char* orijinal = stbi_load(orijinal_yol, &g1, &y1, &k1, 1);
+    unsigned char* kurtarilan = stbi_load(kurtarilan_yol, &g2, &y2, &k2, 1);
+
+    if (!orijinal || !kurtarilan || g1 != g2 || y1 != y2) {
+        printf("karşılaştırılamadı: %s / %s\n", orijinal_yol, kurtarilan_yol);
+        if (orijinal) stbi_image_free(orijinal);
+        if (kurtarilan) stbi_image_free(kurtarilan);
+        return -1;
+    }
+
+    long toplam_byte = (long)g1 * y1;
+
+    *farkli_bayt = 0;
+    for (long i = 0; i < toplam_byte; i++) {
+        if (orijinal[i] != kurtarilan[i]) (*farkli_bayt)++;
+    }
+
+    *ber = ber_hesapla(orijinal, kurtarilan, toplam_byte);
+    *psnr_db = psnr_hesapla(orijinal, kurtarilan, toplam_byte);
+
+    stbi_image_free(orijinal);
+    stbi_image_free(kurtarilan);
+
+    return 0;
+}
+
 

@@ -4,7 +4,7 @@ KTÜ YBS bitirme projesi · Emirhan ŞAHBUDAK (435819) · Danışman: Mustafa Bi
 
 Deneyin veri toplama aracıdır. Yöntem: A3 yöntem planı (Bölüm 3) ve danışman geri bildirimi.
 İlk sürüm (mod 251 Shamir, RGB, 2 bit LSB) `v0.1-a3` etiketinde korunmaktadır.
-Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3` etiketindedir.
+Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3`, Aşama 3 (gürültü ve kurtarılabilirlik) `v0.4` etiketindedir.
 
 ## Durum
 
@@ -12,10 +12,60 @@ Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3` etiketinde
 |---|---|---|
 | 1 | Kayıpsız Shamir (GF(2⁸)), 8 bit gri görsel, 1 bit LSB, çoklu taşıyıcı, PSNR ve analitik kontrol | ✔ v0.2 |
 | 2 | AES-256-CTR (OpenSSL) ve hibrit kurgu (Kurgu B), SHA-256, menü ve `make test` | ✔ v0.3 |
-| 3 | Gauss gürültüsü (Box-Muller), BER, kurtarılan PSNR | — |
-| 4 | Ön deneme: PSNR ≈ 51,1 dB kontrolü, σ düzeylerinin seçimi | — |
+| 3 | Gauss gürültüsü (Box-Muller), BER, kurtarılan PSNR, tohumlu pay seçimi | ✔ v0.4 |
+| 4 | Ön deneme: PSNR ≈ 51,1 dB kontrolü, σ düzeylerinin seçimi (v0.4 bulgusuna göre σ ≈ 0,10–0,20) | — |
 | 5 | Toplu deney (1.440 koşu), CSV, gecikme; bellek Massif ile ayrı koşuda (`--stacks=yes`) | — |
 | 6 | İstatistik analizi (Python, SciPy) | — |
+
+## v0.3 → v0.4: gürültü ve kurtarılabilirlik (Aşama 3)
+
+| Dosya | Görev |
+|---|---|
+| `gurultu.c`, `gurultu.h` | `gauss_uret` (Box-Muller, tohumlu `rand()`), `gurultu_ekle` (yuvarla + 0–255 kırp; σ = 0'da `rand()` çağrılmaz), `gurultu_dosyaya_ekle` (PNG'ye gürültü) |
+| `psnr.c` | `ber_hesapla` (XOR ile hatalı bit / toplam bit), `kurtarma_olc` (farklı bayt, BER, PSNR) |
+| `deney.c`, `deney.h` | `pay_sec` (k payı tohumlu, eşit olasılıklı seçim: kısmi Fisher-Yates, sıralı), `dogrudan_gurultu_ekle`, `hibrit_gurultu_ekle` (yöntemin bütün stego dosyalarına) |
+| `sss_decode.c` | `sss_birlestir`: soru sormadan birleştirme (deney ve testler için); `sss_decode` menü için aynen duruyor |
+| `sss_encode.c` | `srand(time(NULL))` kaldırıldı: tohumu çağıran kod verir (A3 3.3) |
+| `menu.c` | (1) tohum sorar; (8) gürültü ekle; (9) kurtarma ölçümü; çıkış (0) |
+| `Makefile` | `gurultu.c`, `deney.c`; `make test` 16 test dosyası |
+
+Bir koşunun sırası (tekrarlanabilirlik):
+
+```
+srand(tohum) → pay_sec          seçilen paylar yalnızca tohuma bağlı: iki yöntem ve her σ aynı paylarla karşılaştırılır
+srand(tohum) → gömme            polinom katsayıları / AES anahtarı ve nonce
+gürültü (σ)                     yöntemin BÜTÜN stego dosyalarına
+kurtarma (seçilen k pay) → ölçüm (farklı bayt, BER, PSNR)
+```
+
+Gürültünün LSB'de bit hatasına dönüşmesi (1 taşıyıcı, 32.768 bayt): yuvarlanmış gürültü tek sayıysa gizli bit çevrilir,
+teorik BER(σ) = Σ_{m tek} P(m−½ ≤ |σz| < m+½).
+
+| σ | Değişen piksel | Ölçülen BER | Teorik BER |
+|---|---|---|---|
+| 0,2 | %1,24 | %1,24 | %1,24 |
+| 0,3 | %9,56 | %9,56 | %9,56 |
+| 0,5 | %31,85 | %31,58 | %31,46 |
+| 1,0 | %61,80 | %49,61 | %49,54 |
+
+İlk karşılaştırma (Mona Lisa 320×320 gri, (3,5), tohum 2026, seçilen paylar {2, 3, 4}):
+
+| σ | Doğrudan BER | Doğrudan PSNR | Doğrudan farklı bayt | Hibrit BER | Hibrit PSNR | Hibrit farklı bayt |
+|---|---|---|---|---|---|---|
+| 0,00 | %0 | sonsuz | 0 | %0 | sonsuz | 0 |
+| 0,10 | %0,001 | 54,96 dB | 2 | %0 | sonsuz | 0 |
+| 0,15 | %0,832 | 24,38 dB | 2.079 | %0,085 | 35,54 dB | 693 |
+| 0,20 | %10,861 | 13,34 dB | 26.326 | %49,893 | 6,88 dB | 101.968 |
+| 0,30 | %43,423 | 7,41 dB | 92.551 | %49,974 | 6,86 dB | 102.000 |
+
+Gözlemler (tek koşu; olasılıklar Aşama 5'te çok tohumla ölçülecek):
+- **Doğrudan yöntem kademeli bozulur.** Bir gizli bayt, k payın 8k bitinden biri bozulursa yanlış çıkar:
+  yanlış bayt oranı 1 − (1 − p)^(8k) (σ = 0,15: ölçülen %2,03 / teorik %2,04; σ = 0,20: %25,71 / %25,91).
+- **Hibrit yöntem "ya hep ya hiç" davranır.** Anahtar doğru çözülürse CTR bit hatalarını yaymadığından BER ≈ p'dir
+  (σ = 0,15'te doğrudan yöntemden ~10 kat düşük). Ancak k × 33 bayt anahtar payı ve 16 bayt nonce tek hata noktasıdır:
+  bunlara isabet eden tek bit görselin tamamını kaybettirir (BER ≈ %50). (3,5) için anahtarın doğru çıkma olasılığı
+  yaklaşık σ = 0,10'da ~%99,9, σ = 0,15'te ~%45–50, σ = 0,20'de ~%0'dır.
+- Bu nedenle iki yöntemin ayrıştığı aralık **σ ≈ 0,10–0,20**'dir; σ ≥ 0,2'de hibrit yöntem her koşuda çöker.
 
 ## v0.2 → v0.3: hibrit yöntem (Aşama 2)
 
@@ -61,6 +111,16 @@ Notlar:
 | Gömme/çıkarma dosya işleriyle iç içe | `stego_gomme` / `stego_cikarma` dosyadan bağımsız; değişen piksel sayısını döndürür | Süre ölçümü ve toplam gömme maliyeti (danışman geri bildirimi) |
 | PSNR sabit iki dosya, RGB | `psnr(yol1, yol2)` gri; `psnr_hesapla` (bellekte), `beklenen_psnr(φ)` = 10·log10(255² / 0,5φ) | PSNR doluluk oranıyla raporlanır ve analitik değerle kontrol edilir (danışman geri bildirimi) |
 
+## Doğrulama (v0.4)
+
+- Box-Muller: 1.000.000 sayıda ortalama 0,0007, standart sapma 1,0002; ±1/±2/±3 içinde %68,25 / %95,44 / %99,727 (normal: %68,27 / %95,45 / %99,73)
+- Gürültü: değişen piksel oranı teorik 2·(1 − Φ(0,5/σ)) ile uyumlu (σ = 0,2: %1,23 / %1,24; σ = 0,3: %9,54 / %9,56; σ = 1: %61,77 / %61,71); ortalama kayma 0; kırpma; σ = 0'da `rand()` çağrılmaz
+- BER: bilinen örnekler (1/32, 4/32, 1, 0,5) ve yukarıdaki teorik BER tablosu
+- Dosyaya gürültü: PNG kayıpsız; dosyaya eklenen gürültü, bellekte aynı tohumla eklenenle birebir aynı
+- Pay seçimi: (3,5)'in 10 ve (5,8)'in 56 k'lı grubu eşit sıklıkta (ki-kare); aynı tohum → aynı seçim
+- `sss_birlestir`: (3,5) her seçimde 0 farklı bayt; tam zincir (paylaştır → 20 taşıyıcı → çıkar → birleştir) 0 farklı bayt
+- Gürültülü kurtarma: yukarıdaki tablo; doğrudan yöntemin yanlış bayt oranı teorik formülle uyumlu
+
 ## Doğrulama (v0.3)
 
 - AES-256-CTR: NIST SP 800-38A F.5.5 test vektörü; 102.400 baytta şifrele → çöz birebir; şifreli verinin açık veriyle
@@ -87,16 +147,18 @@ Gereken: gcc, make, OpenSSL geliştirme paketi (`sudo apt install libssl-dev`; O
 
 ```sh
 make            # shadowweaver (menü) ve karsilastir
-make test       # 9 test dosyası (Aşama 1 ve 2)
+make test       # 16 test dosyası (Aşama 1, 2 ve 3; sonuncusu ~20 sn)
 make temizle    # derlenmiş programları ve ara_resim/, output_resim/ içeriğini siler
 ./shadowweaver
 ./karsilastir input_resim/mona_320.png output_resim/sss_decode_image.png
 ```
 
 Menü:
-- Doğrudan yöntem: (1) gizli görseli paylara böl → (2) payları taşıyıcılara göm → (3) stegolardan payları çıkar → (4) k payla birleştir
+- Doğrudan yöntem: (1) gizli görseli paylara böl (n, k, tohum) → (2) payları taşıyıcılara göm → (3) stegolardan payları çıkar → (4) k payla birleştir
 - Hibrit yöntem: (6) şifrele, anahtarı paylaştır ve göm (n, k, tohum) → (7) seçilen k anahtar payıyla kurtar
-- (5) iki görselin PSNR'ı · (8) çıkış
+- Gürültü: (2) ya da (6)'dan sonra (8) yöntemi, σ'yı ve tohumu seç → kurtar → (9) farklı bayt, BER, PSNR.
+  (8) aynı stego görsellere iki kez uygulanırsa gürültü birikir; temiz başlamak için (2) ya da (6) yeniden çalıştırılır.
+- (5) iki görselin PSNR'ı · (0) çıkış
 
 ## Dosyalar
 
@@ -104,15 +166,17 @@ Menü:
 |---|---|
 | `moduler_aritmetik.c` | GF(2⁸) toplama, çıkarma, çarpma, ters |
 | `sss_polinom.c`, `sss_encode.c` | Shamir paylaştırma |
-| `lagrange.c`, `sss_decode.c` | Lagrange ile f(0), birleştirme |
+| `lagrange.c`, `sss_decode.c` | Lagrange ile f(0); `sss_decode` (menü), `sss_birlestir` (otomatik) |
 | `stego_encode.c` | `stego_gomme` (1 bit LSB, değişen piksel sayısı), payı taşıyıcılara bölerek gömme |
 | `stego_decode.c` | `stego_cikarma`, parçaları toplayıp payı yeniden kurma |
-| `psnr.c` | MSE, PSNR, analitik PSNR |
+| `psnr.c` | MSE, PSNR, analitik PSNR, BER, kurtarma ölçümü |
 | `aes.c` | AES-256-CTR, SHA-256, anahtar ve nonce üretimi (OpenSSL) |
 | `hibrit.c` | Hibrit gömme ve kurtarma (anahtar paylaştırma, paket gömme) |
-| `menu.c`, `main.c` | Etkileşimli menü |
+| `gurultu.c` | Box-Muller, Gauss gürültüsü (bellekte ve dosyada) |
+| `deney.c` | Pay seçimi, yöntemlerin stego dosyalarına gürültü |
+| `menu.c`, `main.c` | Etkileşimli menü (0–9) |
 | `karsilastir.c` | İki görseli bayt bayt karşılaştırma aracı |
-| `testler/` | Birim testleri (`aritmetik`, `sss`, `stego`, `aes`, `anahtar`, `hibrit`, `hibrit_gom`, `hibrit_encode`, `hibrit_decode`) |
+| `testler/` | Birim testleri (`aritmetik`, `sss`, `stego`, `aes`, `anahtar`, `hibrit`, `hibrit_gom`, `hibrit_encode`, `hibrit_decode`, `gauss`, `gurultu`, `ber`, `gurultu_dosya`, `pay_sec`, `sss_birlestir`, `gurultulu_kurtarma`) |
 | `stb_image.h`, `stb_image_write.h` | Görsel okuma/yazma (Sean Barrett, kamu malı / MIT) |
 
 `input_resim/tasiyici512/` altındaki taşıyıcılar ve `mona_320.png` yalnızca deneme içindir (doğa fotoğraflarından 512×512 gri).

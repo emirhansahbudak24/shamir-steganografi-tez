@@ -92,3 +92,77 @@ int sss_decode(int esik_degeri) {
 
     return 0;
 }
+
+int sss_birlestir(const int* pay_nolari, int esik_degeri, const char* pay_klasoru, const char* cikis_yol) {
+    if (esik_degeri < 1 || esik_degeri > 255) return -1;
+
+    int genislik = 0, yukseklik = 0, kanal;
+    unsigned char* paylar[255];      // her seçilen payın pikselleri
+    int xler[255], yler[255];        // Lagrange'ın x (pay numarası) ve y (bayt değeri) dizileri
+
+    // 1) k pay görseli yüklenir; x değerleri pay numaralarıdır
+    for (int j = 0; j < esik_degeri; j++) {
+        char yol[150];
+        sprintf(yol, "%s/pay%d.png", pay_klasoru, pay_nolari[j]);
+
+        int g, y;
+        paylar[j] = stbi_load(yol, &g, &y, &kanal, 1);
+
+        if (!paylar[j]) {
+            printf("pay görseli yüklenmedi: %s\n", yol);
+            for (int i = 0; i < j; i++) stbi_image_free(paylar[i]);
+            return -1;
+        }
+
+        if (j == 0) {
+            genislik = g;
+            yukseklik = y;
+        } else if (g != genislik || y != yukseklik) {
+            printf("pay görsellerinin boyutları farklı: %s\n", yol);
+            for (int i = 0; i <= j; i++) stbi_image_free(paylar[i]);
+            return -1;
+        }
+
+        xler[j] = pay_nolari[j];
+    }
+
+    // 2) aynı pay iki kez seçildiyse Lagrange'ın paydası 0 olur
+    for (int i = 0; i < esik_degeri; i++) {
+        for (int j = 0; j < i; j++) {
+            if (xler[i] == xler[j]) {
+                printf("aynı pay iki kez seçildi\n");
+                for (int t = 0; t < esik_degeri; t++) stbi_image_free(paylar[t]);
+                return -1;
+            }
+        }
+    }
+
+    long long int toplam_byte = (long long int)genislik * yukseklik;
+    unsigned char* sonuc_gorsel = malloc(toplam_byte);
+
+    if (!sonuc_gorsel) {
+        printf("bellek ayrılmadı\n");
+        for (int t = 0; t < esik_degeri; t++) stbi_image_free(paylar[t]);
+        return -1;
+    }
+
+    // 3) her bayt konumu için k paydaki değerler alınır, Lagrange ile f(0) bulunur
+    for (long long int byte = 0; byte < toplam_byte; byte++) {
+        for (int j = 0; j < esik_degeri; j++) {
+            yler[j] = paylar[j][byte];
+        }
+        sonuc_gorsel[byte] = (unsigned char)lagrange_interpolasyon(xler, yler, esik_degeri);
+    }
+
+    // 4) kaydet ve temizle
+    int durum = 0;
+    if (!stbi_write_png(cikis_yol, genislik, yukseklik, 1, sonuc_gorsel, genislik)) {
+        printf("kaydedilemedi: %s\n", cikis_yol);
+        durum = -1;
+    }
+
+    free(sonuc_gorsel);
+    for (int t = 0; t < esik_degeri; t++) stbi_image_free(paylar[t]);
+
+    return durum;
+}

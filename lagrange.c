@@ -4,7 +4,7 @@
  * Shamir Secret Sharing'in geri birleştirme (decode) adımı.
  *
  * Kodlama sırasında her gizli bayt s için şu polinom kurulmuştu:
- *     f(x) = s + a1*x + a2*x^2 + ... + a(K-1)*x^(K-1)   (mod 251)
+ *     f(x) = s + a1*x + ... (GF(2^8) üzerinde)
  * ve i. pay, polinomun x = i noktasındaki değeri olarak saklanmıştı.
  *
  * Gizli değer s = f(0) olduğundan, elimizde K adet (x, y) noktası varsa
@@ -13,7 +13,7 @@
  *     f(0) = SUM_i  y_i * L_i(0)
  *     L_i(0) = PRODUCT_{j != i}  (0 - x_j) / (x_i - x_j)
  *
- * Tüm işlemler 251 asal sayısı üzerinde (mod 251) yapılır.
+ * Tüm işlemler GF(2^8) üzerinde yapılır (indirgeme polinomu 0x11B; toplama/çıkarma XOR).
  */
 
 #include <stdio.h>
@@ -29,10 +29,9 @@
  *   yler        : bu paylardaki bayt değerleri (y değerleri)
  *   esik_degeri : kullanılan nokta sayısı (K)
  *
- * Dönüş değeri: kurtarılan gizli bayt (0..250)
+ * Dönüş değeri: kurtarılan gizli bayt (0..255)
  *
- * Not: x değerleri birbirinden farklı ve 251'in katı olmamalıdır.
- *      Aksi halde payda 0 olur ve sonuç yanlış çıkar.
+ * Not: x değerleri birbirinden farklı ve 1..255 arasında olmalıdır.
  */
 
 int lagrange_interpolasyon(int* xler, int* yler, int esik_degeri) {
@@ -52,25 +51,25 @@ int lagrange_interpolasyon(int* xler, int* yler, int esik_degeri) {
         for (int yardımcı_indeks = 0; yardımcı_indeks < esik_degeri; yardımcı_indeks++) {
 
             if (hedef_indeks != yardımcı_indeks) {
-                // (0 - x_j) mod 251: x = 0 noktasında değerlendirdiğimiz için
+                // (0 - x_j): GF(2^8)'de çıkarma XOR olduğundan sonuç x_j'dir
                 pay =  moduler_carpma(pay, moduler_cikarma(0, xler[yardımcı_indeks]));
-                // (x_i - x_j) mod 251
+                // (x_i - x_j) = x_i XOR x_j
                 payda = moduler_carpma(payda, moduler_cikarma(xler[hedef_indeks], xler[yardımcı_indeks]));
             }
         }
 
-        // Mod 251'de bölme yoktur, bölmek yerine modüler tersle çarpılır.
-        // Ters, Fermat küçük teoremiyle (payda^249 mod 251) bulunur.
+        // GF(2^8)'de bölme yoktur, bölmek yerine çarpımsal tersle çarpılır.
+        // Ters, Fermat ile bulunur: payda^254 (GF(2^8)'de a^255 = 1).
         int payda_ters = moduler_ters(payda, 256);
 
-        // L_i(0) = pay / payda  (mod 251)
+        // L_i(0) = pay / payda  (GF(2^8))
         sonuc = moduler_carpma(pay, payda_ters);
 
         // Bu noktanın katkısı: y_i * L_i(0)
         toplam = moduler_toplama(toplam, moduler_carpma(yler[hedef_indeks], sonuc));
     }
 
-    // Toplam, en sonda bir kez mod 251'e indirgenir; sonuç gizli bayttır (f(0))
+    // Toplam GF(2^8)'de biriktiği için ayrıca indirgeme gerekmez; sonuç gizli bayttır (f(0))
     sır = toplam;
 
     return sır;

@@ -1,11 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 #include "stb_image_write.h"
 #include "stb_image.h"
 #include "stego.h"
 #include "sss.h"
 #include "hibrit.h"
 #include "psnr.h"
+#include "deney.h" 
 #include "menu.h"
 
 void menu() {
@@ -25,7 +27,9 @@ void menu() {
     printf("(5) PSNR\n");
     printf("(6) Hibrit Encryption (AES-256 + SSS)\n");
     printf("(7) Hibrit Decryption\n");
-    printf("(8) Exit\n");
+    printf("(8) Gürültü ekle (stego görsellere Gauss gürültüsü)\n");
+    printf("(9) Kurtarma ölçümü (farklı bayt, BER, PSNR)\n");
+    printf("(0) Exit\n");
 
     int secim;
 
@@ -34,14 +38,14 @@ void menu() {
     int pay_genislik = 0, pay_yukseklik = 0, pay_basina_tasiyici = 0;
 
     int hibrit_esik = 0, hibrit_pay_sayisi = 0;
-    int hibrit_genislik = 0, hibrit_yukseklik = 0;
+    int hibrit_genislik = 0, hibrit_yukseklik = 0, hibrit_sifreli_adet = 0;
 
     while (1) {
 
         printf("Bir seçim yapınız: ");
         scanf("%d",&secim);
 
-        if (secim == 8) {
+        if (secim == 0) {
             printf("çıkış yapılıyor...\n");
             break;
         }
@@ -57,6 +61,12 @@ void menu() {
 
                 printf("bu parçlardan kaç tanesi bir araya gelince tekrar ana resim oluşsun: ");
                 scanf("%d",&esik_degeri);
+                
+                unsigned int sss_tohum;
+                printf("tohum (aynı tohum = aynı paylar): ");
+                scanf("%u", &sss_tohum);
+
+                srand(sss_tohum);
 
                 sss_encode(gizli_resim_yol, esik_degeri, pay_sayisi);
                 break;
@@ -141,8 +151,8 @@ void menu() {
                 }
 
                 srand(tohum);
-                int sifreli_adet;
-                int toplam = hibrit_encode(hibrit_gizli_yol, k, n, 1, &hibrit_genislik, &hibrit_yukseklik, &sifreli_adet);
+                
+                int toplam = hibrit_encode(hibrit_gizli_yol, k, n, 1, &hibrit_genislik, &hibrit_yukseklik, &hibrit_sifreli_adet);
 
                 if (toplam < 0) {
                     printf("hibrit gömme başarısız\n");
@@ -191,6 +201,71 @@ void menu() {
                 if (!gecerli) break;
                 hibrit_decode(secilen, adet, hibrit_genislik, hibrit_yukseklik, "output_resim/hibrit_kurtarilan.png");
                 
+                break;
+            }
+
+            case 8: {
+                int yontem;
+                double sigma;
+                unsigned int gurultu_tohum;
+                printf("hangi yöntemin stego görsellerine? (1) doğrudan (2) hibrit: ");
+                scanf("%d",&yontem);
+                printf("gürültü şiddeti sigma (örn. 0.15): ");
+                scanf("%lf", &sigma);
+                printf("tohum: ");
+                scanf("%u",&gurultu_tohum);
+
+                if (sigma < 0) {
+                    printf("sigma negatif olamaz\n");
+                    break;
+                }
+
+                long degisen;
+                if (yontem == 1) {
+                    if (pay_basina_tasiyici == 0) {
+                        printf("önce 2.adımı çalıştırınız\n");
+                        break;
+                    }
+                    srand(gurultu_tohum);
+                    degisen = dogrudan_gurultu_ekle(pay_sayisi, pay_basina_tasiyici, sigma);
+                } else if (yontem == 2) {
+                    if (hibrit_pay_sayisi == 0) {
+                        printf("önce 6.adımı çalıştırınız\n");
+                        break;
+                    }
+                    srand(gurultu_tohum);
+                    degisen = hibrit_gurultu_ekle(hibrit_pay_sayisi, hibrit_sifreli_adet, sigma);
+                } else {
+                    printf("geçersiz yöntem\n");
+                    break;
+                }
+
+                if (degisen < 0) {
+                    printf("gürültü eklenmedi\n");
+                } else {
+                    printf("gürültü eklendi: %ld piksel değişti\n", degisen);
+                }
+                break;
+            }
+
+            case 9: {
+                char orijinal_yol[100], kurtarilan_yol[100];
+                printf("orijinal gizli görselin yolu: ");
+                scanf("%s", orijinal_yol);
+                printf("kurtarılan görselin yolu: ");
+                scanf("%s", kurtarilan_yol);
+
+                double ber, psnr_db;
+                long farkli;
+                if (kurtarma_olc(orijinal_yol, kurtarilan_yol, &ber, &psnr_db, &farkli) != 0) break;
+
+                printf("farklı bayt: %ld\n", farkli);
+                printf("BER: %%%.4f\n", 100.0 * ber);
+                if (isinf(psnr_db)) {
+                    printf("PSNR: sonsuz (birebir aynı)\n");
+                } else {
+                    printf("PSNR: %.2f dB\n", psnr_db);
+                }
                 break;
             }
             

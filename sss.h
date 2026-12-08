@@ -7,3 +7,4 @@ int moduler_toplama(int, int);
 int moduler_cikarma(int, int);
 long long int moduler_carpma(int, int);
 int moduler_ters(long long int, int);
+int sss_birlestir(const int*, int, const char*, const char*);
