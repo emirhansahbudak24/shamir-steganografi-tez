@@ -4,7 +4,7 @@ KTÜ YBS bitirme projesi · Emirhan ŞAHBUDAK (435819) · Danışman: Mustafa Bi
 
 Deneyin veri toplama aracıdır. Yöntem: A3 yöntem planı (Bölüm 3) ve danışman geri bildirimi.
 İlk sürüm (mod 251 Shamir, RGB, 2 bit LSB) `v0.1-a3` etiketinde korunmaktadır.
-Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3`, Aşama 3 (gürültü ve kurtarılabilirlik) `v0.4` etiketindedir.
+Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3`, Aşama 3 (gürültü ve kurtarılabilirlik) `v0.4`, Aşama 4 (BOSSbase hazırlığı ve ön deneme) `v0.5` etiketindedir.
 
 ## Durum
 
@@ -13,9 +13,49 @@ Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3`, Aşama 3 
 | 1 | Kayıpsız Shamir (GF(2⁸)), 8 bit gri görsel, 1 bit LSB, çoklu taşıyıcı, PSNR ve analitik kontrol | ✔ v0.2 |
 | 2 | AES-256-CTR (OpenSSL) ve hibrit kurgu (Kurgu B), SHA-256, menü ve `make test` | ✔ v0.3 |
 | 3 | Gauss gürültüsü (Box-Muller), BER, kurtarılan PSNR, tohumlu pay seçimi | ✔ v0.4 |
-| 4 | Ön deneme: PSNR ≈ 51,1 dB kontrolü, σ düzeylerinin seçimi (v0.4 bulgusuna göre σ ≈ 0,10–0,20) | — |
+| 4 | BOSSbase hazırlığı (100 taşıyıcı, 30 ayrık gizli görsel), ön deneme (720 koşu): PSNR 51,14 dB kontrolü, σ = {0; 0,10; 0,15; 0,20} kararı | ✔ v0.5 |
 | 5 | Toplu deney (1.440 koşu), CSV, gecikme; bellek Massif ile ayrı koşuda (`--stacks=yes`) | — |
 | 6 | İstatistik analizi (Python, SciPy) | — |
+
+## v0.4 → v0.5: BOSSbase hazırlığı ve ön deneme (Aşama 4)
+
+A3 danışman geri bildirimi: "seçtiğin gürültü düzeylerinde (σ = 0,5, 1, 2) iki yöntem de büyük olasılıkla hiç kurtarma
+yapamaz; kodu bitirmeden küçük bir ön denemeyle gör". Bu aşama o ön denemedir.
+
+| Dosya | Görev |
+|---|---|
+| `araclar/bossbase_hazirla.py` | BOSSbase 1.01'den sabit tohumla (2026) tek çekilişte 130 kimlik: ilk 100 taşıyıcı havuzu, sonraki 30 gizli görsel (ayrık). Taşıyıcılar PGM → PNG (kayıpsız); gizli görseller Pillow 13.0.0 bicubic ile 32×32, 100×100, 320×320 |
+| `input_resim/bossbase/secim.csv`, `hazirlik.txt` | Seçilen BOSSbase kimlikleri, tohum, Pillow sürümü (görsellerin kendisi depoda yok, betikle yeniden üretilir) |
+| `stego.h`, `stego_encode.c`, `hibrit.c` | `tasiyici_bicimi`: taşıyıcı yolu ayarlanabilir (varsayılan deneme taşıyıcıları; pilot/deney BOSSbase havuzu) |
+| `hibrit.c` | Birleştirmede x = payın bilinen numarası (gömülü numara yalnızca kontrol); doğrudan yöntemle aynı koşul |
+| `araclar/pilot.c` | Ön deneme: 3 boyut × 2 eşik × σ {0; 0,10; 0,15; 0,20; 0,30; 0,50} × 2 yöntem × 10 tekrar = 720 koşu |
+| `sonuclar/pilot.csv`, `pilot_tasiyici.csv`, `pilot_ozet.txt` | Ham sonuçlar (koşu başına seçilen paylar dahil), σ = 0'da her stego görselin doluluk/PSNR/beklenen PSNR/değişen piksel değeri, özet |
+| `Makefile` | `make pilot`; `sonuclar/` klasörü |
+
+```sh
+~/tez_venv/bin/python araclar/bossbase_hazirla.py <BOSSbase_1.01 klasörü>   # bir kez (Python sanal ortamı, Pillow 13.0.0)
+make pilot && ./araclar/pilot 10 > /dev/null                             # ~10 dk
+```
+
+Bir koşunun sırası: `srand(tohum)` → havuzdan taşıyıcı başlangıcı ve `pay_sec` (iki yöntemde aynı) → `srand(tohum)` → gömme →
+`srand(tohum + 10⁶)` → gürültü (her σ aynı z dizisi, yalnızca ölçek farklı) → kurtarma → ölçüm. Tekrar t, `gizli<t>` görselini kullanır.
+
+Ön deneme sonuçları (10 tekrar; ayrıntı `sonuclar/pilot_ozet.txt`):
+- **σ = 0 kontrolü:** 12 hücrenin tamamında SHA-256 10/10; tam dolu taşıyıcılarda PSNR 51,14 dB (analitik 51,14 dB).
+- **Gömme maliyeti:** hibrit yöntem her boyutta 4–8 kat daha az piksel değiştirir; taşıyıcı sayısında kesişim vardır
+  (32×32 ve 100×100'de hibrit 1 taşıyıcı fazla, 320×320'de 9/12'ye karşı 20/32).
+- **A3'teki σ = 0,5'te** iki yöntemin BER'i de ~%49–50 (kurtarma yok); σ = 1 ve 2 daha da kötüdür.
+- **Üç rejim:** σ = 0,10'da hibrit birebir kurtarmada önde; σ = 0,15'te hibrit anahtar %50–70 olasılıkla çöker
+  (çökmediğinde BER ≈ %0,09); σ = 0,20'de hibrit her koşuda çöker, doğrudan yöntemin BER'i %7 (3,5) / %18 (5,8).
+- **Hibrit çöküş oranı teoriyle uyumlu** (σ = 0,15, p ≈ %0,086): (3,5) için 1 − (1−p)^(3·256+128) ≈ %54, ölçülen 17/30;
+  (5,8) için ≈ %70, ölçülen 21/30. Çöküş oranı gizli görselin boyutundan bağımsızdır.
+
+Kararlar (A4 Geri Bildirim Yanıt Tablosu'na işlenecek):
+- **σ = {0 (kontrol); 0,10; 0,15; 0,20}** — bit hata olasılığı p ≈ {0; 6·10⁻⁷; 9·10⁻⁴; 1,2·10⁻²}. 12 senaryo × 4 σ × 30 tekrar = 1.440 koşu (A3 ile aynı).
+- **Birincil kurtarılabilirlik ölçütleri BER ve kurtarılan PSNR**; SHA-256 yalnızca σ = 0 kontrolünde ve betimleyici birebir kurtarma oranı olarak.
+- **H1c:** tohum düzeyinde eşleşmiş BER üzerinde Wilcoxon işaretli sıralar testi, Holm (2 eşik × 3 boyut × 3 σ = 18), Cliff's delta;
+  hibrit çöküş oranı betimleyici olarak teorik değerle birlikte raporlanır.
+- Taşıyıcı havuzu sabit (100, tohum 2026); her tekrar havuzdan kendi tohumuyla başlangıç seçer. Tekrar t, gizli görsel t'yi kullanır.
 
 ## v0.3 → v0.4: gürültü ve kurtarılabilirlik (Aşama 3)
 
@@ -56,7 +96,9 @@ teorik BER(σ) = Σ_{m tek} P(m−½ ≤ |σz| < m+½).
 | 0,10 | %0,001 | 54,96 dB | 2 | %0 | sonsuz | 0 |
 | 0,15 | %0,832 | 24,38 dB | 2.079 | %0,085 | 35,54 dB | 693 |
 | 0,20 | %10,861 | 13,34 dB | 26.326 | %49,893 | 6,88 dB | 101.968 |
-| 0,30 | %43,423 | 7,41 dB | 92.551 | %49,974 | 6,86 dB | 102.000 |
+| 0,30 | %43,423 | 7,41 dB | 92.551 | %49,988 | 6,88 dB | 101.985 |
+
+(σ = 0,30 hibrit satırı v0.5'teki x düzeltmesinden sonraki değerdir.)
 
 Gözlemler (tek koşu; olasılıklar Aşama 5'te çok tohumla ölçülecek):
 - **Doğrudan yöntem kademeli bozulur.** Bir gizli bayt, k payın 8k bitinden biri bozulursa yanlış çıkar:
@@ -148,6 +190,7 @@ Gereken: gcc, make, OpenSSL geliştirme paketi (`sudo apt install libssl-dev`; O
 ```sh
 make            # shadowweaver (menü) ve karsilastir
 make test       # 16 test dosyası (Aşama 1, 2 ve 3; sonuncusu ~20 sn)
+make pilot      # Aşama 4 ön deneme programı
 make temizle    # derlenmiş programları ve ara_resim/, output_resim/ içeriğini siler
 ./shadowweaver
 ./karsilastir input_resim/mona_320.png output_resim/sss_decode_image.png
@@ -174,6 +217,8 @@ Menü:
 | `hibrit.c` | Hibrit gömme ve kurtarma (anahtar paylaştırma, paket gömme) |
 | `gurultu.c` | Box-Muller, Gauss gürültüsü (bellekte ve dosyada) |
 | `deney.c` | Pay seçimi, yöntemlerin stego dosyalarına gürültü |
+| `araclar/` | `bossbase_hazirla.py` (BOSSbase hazırlığı), `pilot.c` (ön deneme) |
+| `sonuclar/` | Ham CSV çıktıları ve özetler |
 | `menu.c`, `main.c` | Etkileşimli menü (0–9) |
 | `karsilastir.c` | İki görseli bayt bayt karşılaştırma aracı |
 | `testler/` | Birim testleri (`aritmetik`, `sss`, `stego`, `aes`, `anahtar`, `hibrit`, `hibrit_gom`, `hibrit_encode`, `hibrit_decode`, `gauss`, `gurultu`, `ber`, `gurultu_dosya`, `pay_sec`, `sss_birlestir`, `gurultulu_kurtarma`) |

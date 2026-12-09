@@ -25,6 +25,11 @@ TUM = sss_encode.c sss_decode.c sss_polinom.c lagrange.c moduler_aritmetik.c \
 # make            -> menü programı ve karşılaştırma aracı
 all: klasorler shadowweaver karsilastir
 
+# make pilot      -> Aşama 4 ön deneme programı (BOSSbase havuzu: araclar/bossbase_hazirla.py ile hazırlanır)
+#                    çalıştırma: ./araclar/pilot 10 > /dev/null   (özet: sonuclar/pilot_ozet.txt)
+pilot: klasorler araclar/pilot.c $(TUM) *.h
+	$(CC) $(CFLAGS) -I. -o araclar/pilot araclar/pilot.c $(TUM) $(CRYPTO) $(LDLIBS)
+
 shadowweaver: $(KAYNAK) $(HIBRIT) $(GURULTU) *.h
 	$(CC) $(CFLAGS) -o $@ $(KAYNAK) $(HIBRIT) $(GURULTU) $(CRYPTO) $(LDLIBS)
 
@@ -70,10 +75,10 @@ test: klasorler
 
 # GitHub boş klasörleri saklamadığı için çıktı klasörleri burada oluşturulur
 klasorler:
-	mkdir -p ara_resim output_resim
+	mkdir -p ara_resim output_resim sonuclar
 
 temizle:
-	rm -f shadowweaver karsilastir testler/*_test
+	rm -f shadowweaver karsilastir testler/*_test araclar/pilot
 	rm -f ara_resim/*.png output_resim/*.png
 
-.PHONY: all test klasorler temizle
+.PHONY: all test pilot klasorler temizle

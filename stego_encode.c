@@ -6,6 +6,8 @@
 #include "psnr.h"
 #include <string.h>
 
+const char* tasiyici_bicimi = "input_resim/tasiyici512/tasiyici_gorsel%d.png";
+
 int stego_encode(const char* pay_yol, int pay_no, int ilk_tasiyici_no, int* pay_genislik, int* pay_yukseklik) {
     int genislik1, yukseklik1, kanal1;
     int genislik2, yukseklik2, kanal2;
@@ -31,7 +33,7 @@ int stego_encode(const char* pay_yol, int pay_no, int ilk_tasiyici_no, int* pay_
     while (kalan > 0) {
 
         char tasiyici_yol[100];
-        sprintf(tasiyici_yol, "input_resim/tasiyici512/tasiyici_gorsel%d.png", ilk_tasiyici_no + tasiyici_adedi);
+        sprintf(tasiyici_yol, tasiyici_bicimi, ilk_tasiyici_no + tasiyici_adedi);
 
 
         unsigned char* tasiyici_gorsel = stbi_load(tasiyici_yol, &genislik2, &yukseklik2, &kanal2, 1); 

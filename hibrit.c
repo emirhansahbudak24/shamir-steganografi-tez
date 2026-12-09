@@ -56,7 +56,7 @@ int hibrit_veri_gom(const unsigned char* gizli_veri, long gizli_veri_byte, int i
 
     while (kalan > 0) {
         char tasiyici_yol[100];
-        sprintf(tasiyici_yol, "input_resim/tasiyici512/tasiyici_gorsel%d.png", ilk_tasiyici_no + tasiyici_adedi);
+        sprintf(tasiyici_yol, tasiyici_bicimi, ilk_tasiyici_no + tasiyici_adedi);  
 
         unsigned char* tasiyici_gorsel = stbi_load(tasiyici_yol, &genislik, &yukseklik, &kanal, 1);
 
@@ -254,6 +254,7 @@ int hibrit_decode(const int* secilen_pay_nolari, int esik_degeri, int gizli_geni
         // pay numarası kontrolü: uyuşmazsa sadece uyarı (Aşama 3'te gürültü bu baytı bozabilir
         if (paylar[j][0] != secilen_pay_nolari[j]) {
             printf("uyarı: %s içindeki pay numarası %d\n", on_ek, paylar[j][0]);
+            paylar[j][0] = (unsigned char)secilen_pay_nolari[j];   // x, payın bilinen numarasıdır
         }
 
         secilen_paylar[j] = paylar[j];
