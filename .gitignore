@@ -2,9 +2,15 @@
 shadowweaver
 karsilastir
 testler/*_test
+araclar/pilot
 *.o
 *.exe
 
 # programın ürettiği görseller (make klasorler klasörleri yeniden oluşturur)
 ara_resim/
 output_resim/
+
+# BOSSbase görselleri: depoda tutulmaz, araclar/bossbase_hazirla.py ile yeniden üretilir
+# (secim.csv ve hazirlik.txt depodadır)
+input_resim/bossbase/tasiyici/
+input_resim/bossbase/gizli/
