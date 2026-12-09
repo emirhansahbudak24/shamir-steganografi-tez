@@ -1,0 +1,4 @@
+kaynak: BOSSbase 1.01 (Bas vd., 2011)
+tohum: 2026 (Python random.Random(tohum).sample)
+tasiyici: 100, gizli: 30, boyutlar: [32, 100, 320]
+kucultme: Pillow 13.0.0, Image.Resampling.BICUBIC
