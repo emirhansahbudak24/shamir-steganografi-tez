@@ -1,0 +1,68 @@
+PILOT OZETI (10 tekrar, BOSSbase havuzu 100 tasiyici)
+
+1) GOMME (sigma = 0): tasiyici sayisi, toplam degisen piksel, tam dolu tasiyicilarin PSNR'i (analitik 51.14 dB)
+boyut    (k,n)  | DOGRUDAN                           | HIBRIT                            
+ 32x32   (3,5)  |  5 tas.,    20455 piksel, (dolu yok) |  6 tas.,     4815 piksel, (dolu yok)
+ 32x32   (5,8)  |  8 tas.,    32721 piksel, (dolu yok) |  9 tas.,     5215 piksel, (dolu yok)
+100x100  (3,5)  |  5 tas.,   200230 piksel, (dolu yok) |  6 tas.,    40738 piksel, (dolu yok)
+100x100  (5,8)  |  8 tas.,   320086 piksel, (dolu yok) |  9 tas.,    41138 piksel, (dolu yok)
+320x320  (3,5)  | 20 tas.,  2047720 piksel, 51.14 dB |  9 tas.,   410170 piksel, 51.14 dB
+320x320  (5,8)  | 32 tas.,  3277459 piksel, 51.14 dB | 12 tas.,   410565 piksel, 51.14 dB
+
+2) KURTARILABILIRLIK: medyan BER, medyan kurtarilan PSNR, SHA-256 eslesme orani; hibritte cokme orani (BER > %40)
+
+32x32, (3,5)
+  sigma | DOGRUDAN  BER       PSNR    SHA   | HIBRIT    BER       PSNR    SHA   cokme
+  0.00  |          0.000%   sonsuz  10/10 |          0.000%   sonsuz  10/10  0/10
+  0.10  |          0.000%   sonsuz  10/10 |          0.000%   sonsuz  10/10  0/10
+  0.15  |          0.433%    26.27   0/10 |         49.426%     8.62   0/10  6/10
+  0.20  |          6.903%    16.39   0/10 |         50.354%     7.13   0/10 10/10
+  0.30  |         33.356%     9.59   0/10 |         49.768%     7.37   0/10 10/10
+  0.50  |         48.773%     7.42   0/10 |         50.140%     7.14   0/10 10/10
+
+32x32, (5,8)
+  sigma | DOGRUDAN  BER       PSNR    SHA   | HIBRIT    BER       PSNR    SHA   cokme
+  0.00  |          0.000%   sonsuz  10/10 |          0.000%   sonsuz  10/10  0/10
+  0.10  |          0.000%   sonsuz  10/10 |          0.000%   sonsuz  10/10  0/10
+  0.15  |          1.483%    22.56   0/10 |         49.573%     8.67   0/10  6/10
+  0.20  |         18.323%    11.28   0/10 |         49.805%     7.03   0/10 10/10
+  0.30  |         49.005%     7.37   0/10 |         50.055%     7.16   0/10 10/10
+  0.50  |         50.537%     7.12   0/10 |         50.134%     7.22   0/10 10/10
+
+100x100, (3,5)
+  sigma | DOGRUDAN  BER       PSNR    SHA   | HIBRIT    BER       PSNR    SHA   cokme
+  0.00  |          0.000%   sonsuz  10/10 |          0.000%   sonsuz  10/10  0/10
+  0.10  |          0.000%   sonsuz   9/10 |          0.000%   sonsuz  10/10  0/10
+  0.15  |          0.511%    27.72   0/10 |         49.961%     8.52   0/10  6/10
+  0.20  |          7.145%    16.51   0/10 |         49.966%     7.20   0/10 10/10
+  0.30  |         33.559%     9.54   0/10 |         50.043%     7.14   0/10 10/10
+  0.50  |         48.758%     7.38   0/10 |         50.093%     7.11   0/10 10/10
+
+100x100, (5,8)
+  sigma | DOGRUDAN  BER       PSNR    SHA   | HIBRIT    BER       PSNR    SHA   cokme
+  0.00  |          0.000%   sonsuz  10/10 |          0.000%   sonsuz  10/10  0/10
+  0.10  |          0.000%   sonsuz   7/10 |          0.000%   sonsuz  10/10  0/10
+  0.15  |          1.501%    22.16   0/10 |         49.866%     8.52   0/10  6/10
+  0.20  |         18.474%    11.43   0/10 |         49.947%     7.11   0/10 10/10
+  0.30  |         49.031%     7.26   0/10 |         49.890%     7.09   0/10 10/10
+  0.50  |         50.121%     7.21   0/10 |         50.021%     7.19   0/10 10/10
+
+320x320, (3,5)
+  sigma | DOGRUDAN  BER       PSNR    SHA   | HIBRIT    BER       PSNR    SHA   cokme
+  0.00  |          0.000%   sonsuz  10/10 |          0.000%   sonsuz  10/10  0/10
+  0.10  |          0.000%   sonsuz   8/10 |          0.000%   sonsuz   9/10  0/10
+  0.15  |          0.537%    27.87   0/10 |         25.017%    21.39   0/10  5/10
+  0.20  |          7.221%    16.63   0/10 |         49.994%     7.06   0/10 10/10
+  0.30  |         33.420%     9.50   0/10 |         50.020%     7.05   0/10 10/10
+  0.50  |         48.730%     7.33   0/10 |         49.992%     7.06   0/10 10/10
+
+320x320, (5,8)
+  sigma | DOGRUDAN  BER       PSNR    SHA   | HIBRIT    BER       PSNR    SHA   cokme
+  0.00  |          0.000%   sonsuz  10/10 |          0.000%   sonsuz  10/10  0/10
+  0.10  |          0.001%    56.47   2/10 |          0.000%   sonsuz   9/10  0/10
+  0.15  |          1.604%    22.23   0/10 |         49.984%     7.30   0/10  9/10
+  0.20  |         18.648%    11.42   0/10 |         50.004%     7.07   0/10 10/10
+  0.30  |         48.921%     7.18   0/10 |         49.979%     7.06   0/10 10/10
+  0.50  |         50.013%     7.05   0/10 |         50.012%     7.04   0/10 10/10
+
+ham veriler: sonuclar/pilot.csv (720 satir), sonuclar/pilot_tasiyici.csv
