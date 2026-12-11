@@ -8,3 +8,5 @@ int moduler_cikarma(int, int);
 long long int moduler_carpma(int, int);
 int moduler_ters(long long int, int);
 int sss_birlestir(const int*, int, const char*, const char*);
+int lagrange_katsayilari(const int*, int, int*);
+int lagrange_birlestir(const int*, const int*, int);

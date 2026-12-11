@@ -1,0 +1,56 @@
+DENEY OZETI: 30 tekrar, 1440 kosu, 115.3 s; tohum 1001..1030
+
+1) GOMME (sigma = 0): tasiyici sayisi, medyan degisen piksel, medyan ort. PSNR, medyan gomme / cikarma suresi
+               | DOGRUDAN                                         | HIBRIT                                          
+ 32x32  (3,5) |  5 tas    20500 pk  66.19 dB    0.196 /   0.026 ms |  6 tas     4806 pk  78.59 dB    0.079 /   0.016 ms
+ 32x32  (5,8) |  8 tas    32739 pk  66.20 dB    0.483 /   0.044 ms |  9 tas     5186 pk  79.46 dB    0.114 /   0.026 ms
+100x100 (3,5) |  5 tas   199923 pk  56.30 dB    1.137 /   0.246 ms |  6 tas    40700 pk  76.95 dB    0.107 /   0.049 ms
+100x100 (5,8) |  8 tas   320178 pk  56.29 dB    3.850 /   0.459 ms |  9 tas    41112 pk  78.37 dB    0.228 /   0.064 ms
+320x320 (3,5) | 20 tas  2048252 pk  53.40 dB   11.523 /   2.482 ms |  9 tas   410496 pk  68.81 dB    0.645 /   0.398 ms
+320x320 (5,8) | 32 tas  3277023 pk  53.40 dB   37.924 /   4.297 ms | 12 tas   410888 pk  71.88 dB    0.759 /   0.410 ms
+
+2) KURTARILABILIRLIK: medyan BER, medyan kurtarilan PSNR, SHA-256 eslesme sayisi
+
+32x32, (3,5)
+  sigma | DOGRUDAN  BER       PSNR    SHA   | HIBRIT    BER       PSNR    SHA
+  0.00  |          0.000%   sonsuz  30/30 |          0.000%   sonsuz  30/30
+  0.10  |          0.000%   sonsuz  30/30 |          0.000%   sonsuz  29/30
+  0.15  |          0.793%    25.41   0/30 |         24.573%    20.77   0/30
+  0.20  |         11.200%    14.30   0/30 |         49.890%     7.67   0/30
+
+32x32, (5,8)
+  sigma | DOGRUDAN  BER       PSNR    SHA   | HIBRIT    BER       PSNR    SHA
+  0.00  |          0.000%   sonsuz  30/30 |          0.000%   sonsuz  30/30
+  0.10  |          0.000%   sonsuz  29/30 |          0.000%   sonsuz  29/30
+  0.15  |          1.471%    23.31   0/30 |         49.573%     8.10   0/30
+  0.20  |         18.768%    12.53   0/30 |         50.073%     7.61   0/30
+
+100x100, (3,5)
+  sigma | DOGRUDAN  BER       PSNR    SHA   | HIBRIT    BER       PSNR    SHA
+  0.00  |          0.000%   sonsuz  30/30 |          0.000%   sonsuz  30/30
+  0.10  |          0.000%   sonsuz  24/30 |          0.000%   sonsuz  27/30
+  0.15  |          0.861%    25.61   0/30 |         24.863%    21.26   0/30
+  0.20  |         11.320%    14.31   0/30 |         50.037%     7.59   0/30
+
+100x100, (5,8)
+  sigma | DOGRUDAN  BER       PSNR    SHA   | HIBRIT    BER       PSNR    SHA
+  0.00  |          0.000%   sonsuz  30/30 |          0.000%   sonsuz  30/30
+  0.10  |          0.000%   sonsuz  19/30 |          0.000%   sonsuz  27/30
+  0.15  |          1.607%    23.26   0/30 |         49.902%     7.87   0/30
+  0.20  |         18.609%    12.24   0/30 |         50.021%     7.65   0/30
+
+320x320, (3,5)
+  sigma | DOGRUDAN  BER       PSNR    SHA   | HIBRIT    BER       PSNR    SHA
+  0.00  |          0.000%   sonsuz  30/30 |          0.000%   sonsuz  30/30
+  0.10  |          0.001%    64.73   8/30 |          0.000%   sonsuz  18/30
+  0.15  |          0.869%    25.36   0/30 |         49.937%     8.75   0/30
+  0.20  |         11.359%    14.21   0/30 |         50.002%     7.59   0/30
+
+320x320, (5,8)
+  sigma | DOGRUDAN  BER       PSNR    SHA   | HIBRIT    BER       PSNR    SHA
+  0.00  |          0.000%   sonsuz  30/30 |          0.000%   sonsuz  30/30
+  0.10  |          0.001%    55.65   1/30 |          0.000%   sonsuz  18/30
+  0.15  |          1.565%    22.94   0/30 |         49.953%     7.80   0/30
+  0.20  |         18.772%    12.17   0/30 |         50.000%     7.58   0/30
+
+ham veriler: sonuclar/deney.csv (1440 satir), sonuclar/deney_tasiyici.csv

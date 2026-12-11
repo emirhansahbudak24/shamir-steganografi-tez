@@ -75,3 +75,28 @@ int lagrange_interpolasyon(int* xler, int* yler, int esik_degeri) {
     return sır;
 } 
 
+int lagrange_katsayilari(const int* xler, int esik_degeri, int* katsayilar) {
+    for (int i = 0; i < esik_degeri; i++) {
+        int pay = 1, payda = 1;
+
+        for (int j = 0; j < esik_degeri; j++) {
+            if (i == j) continue;
+            if (xler[i] == xler[j]) return -1;
+
+            pay = moduler_carpma(pay, moduler_cikarma(0, xler[j]));              // (0 - x_j)
+            payda = moduler_carpma(payda, moduler_cikarma(xler[i], xler[j]));    // (x_i - x_j)
+        }
+
+        katsayilar[i] = moduler_carpma(pay, moduler_ters(payda, 256));           // pay / payda
+    }
+    return 0;
+}
+
+int lagrange_birlestir(const int* yler, const int* katsayilar, int esik_degeri) {
+    int toplam = 0;
+    for (int i = 0; i < esik_degeri; i++) {
+        toplam = moduler_toplama(toplam, moduler_carpma(yler[i], katsayilar[i]));
+    }
+    return toplam;
+}
+

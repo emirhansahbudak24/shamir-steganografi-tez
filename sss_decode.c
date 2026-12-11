@@ -146,12 +146,15 @@ int sss_birlestir(const int* pay_nolari, int esik_degeri, const char* pay_klasor
         return -1;
     }
 
-    // 3) her bayt konumu için k paydaki değerler alınır, Lagrange ile f(0) bulunur
+    // 3) Lagrange katsayıları bir kez hesaplanır (yalnızca pay numaralarına bağlı)
+    int katsayilar[255];
+    lagrange_katsayilari(xler, esik_degeri, katsayilar);
+
     for (long long int byte = 0; byte < toplam_byte; byte++) {
         for (int j = 0; j < esik_degeri; j++) {
             yler[j] = paylar[j][byte];
         }
-        sonuc_gorsel[byte] = (unsigned char)lagrange_interpolasyon(xler, yler, esik_degeri);
+        sonuc_gorsel[byte] = (unsigned char)lagrange_birlestir(yler, katsayilar, esik_degeri);
     }
 
     // 4) kaydet ve temizle

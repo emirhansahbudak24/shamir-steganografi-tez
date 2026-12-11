@@ -1,0 +1,1531 @@
+desc: --stacks=yes --time-unit=B --massif-out-file=sonuclar/massif/hibrit_320_3_5_t2.out
+cmd: ./araclar/tepe_bellek hibrit 320 3 5 2
+time_unit: B
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=1178408
+mem_heap_B=168578
+mem_heap_extra_B=46
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=2
+#-----------
+time=2116112
+mem_heap_B=168578
+mem_heap_extra_B=46
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=3
+#-----------
+time=3492024
+mem_heap_B=631768
+mem_heap_extra_B=48
+mem_stacks_B=9376
+heap_tree=detailed
+n4: 631768 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 262656 0x11BE75: stbi__malloc (stb_image.h:989)
+  n1: 262656 0x11BE75: stbi_zlib_decode_malloc_guesssize_headerflag (stb_image.h:4546)
+   n1: 262656 0x11C378: stbi__parse_png_file (stb_image.h:5209)
+    n1: 262656 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 262656 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 262656 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 262656 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 262656 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 262656 0x121564: stbi_load (stb_image.h:1373)
+          n0: 262656 0x10A80F: main (tepe_bellek.c:48)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 262144 0x11CAE4: stbi__parse_png_file (stb_image.h:5193)
+  n1: 262144 0x11D52C: stbi__do_png (stb_image.h:5269)
+   n1: 262144 0x11D52C: stbi__png_load (stb_image.h:5301)
+    n1: 262144 0x11D52C: stbi__load_main (stb_image.h:1149)
+     n1: 262144 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+      n1: 262144 0x121564: stbi_load_from_file (stb_image.h:1383)
+       n2: 262144 0x121564: stbi_load (stb_image.h:1373)
+        n0: 262144 0x10A80F: main (tepe_bellek.c:48)
+        n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 102400 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 102400 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 102400 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 102400 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 102400 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 102400 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 102400 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 102400 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n1: 102400 0x121564: stbi_load (stb_image.h:1373)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n0: 4568 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=4
+#-----------
+time=4420480
+mem_heap_B=631768
+mem_heap_extra_B=48
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=5
+#-----------
+time=5554384
+mem_heap_B=631768
+mem_heap_extra_B=48
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=6
+#-----------
+time=7012992
+mem_heap_B=631768
+mem_heap_extra_B=48
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=7
+#-----------
+time=8392000
+mem_heap_B=631768
+mem_heap_extra_B=48
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=8
+#-----------
+time=9305176
+mem_heap_B=631768
+mem_heap_extra_B=48
+mem_stacks_B=5200
+heap_tree=empty
+#-----------
+snapshot=9
+#-----------
+time=10403128
+mem_heap_B=631256
+mem_heap_extra_B=48
+mem_stacks_B=9264
+heap_tree=empty
+#-----------
+snapshot=10
+#-----------
+time=11498704
+mem_heap_B=893912
+mem_heap_extra_B=56
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=11
+#-----------
+time=12609104
+mem_heap_B=893912
+mem_heap_extra_B=56
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=12
+#-----------
+time=13719504
+mem_heap_B=893912
+mem_heap_extra_B=56
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=13
+#-----------
+time=14829904
+mem_heap_B=893912
+mem_heap_extra_B=56
+mem_stacks_B=9392
+heap_tree=detailed
+n4: 893912 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 364544 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 364544 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 364544 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 364544 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 364544 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 364544 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 364544 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 364544 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 364544 0x121564: stbi_load (stb_image.h:1373)
+          n0: 262144 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 262656 0x11BE75: stbi__malloc (stb_image.h:989)
+  n1: 262656 0x11BE75: stbi_zlib_decode_malloc_guesssize_headerflag (stb_image.h:4546)
+   n1: 262656 0x11C378: stbi__parse_png_file (stb_image.h:5209)
+    n1: 262656 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 262656 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 262656 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 262656 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 262656 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 262656 0x121564: stbi_load (stb_image.h:1373)
+          n0: 262656 0x10A80F: main (tepe_bellek.c:48)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 262144 0x11CAE4: stbi__parse_png_file (stb_image.h:5193)
+  n1: 262144 0x11D52C: stbi__do_png (stb_image.h:5269)
+   n1: 262144 0x11D52C: stbi__png_load (stb_image.h:5301)
+    n1: 262144 0x11D52C: stbi__load_main (stb_image.h:1149)
+     n1: 262144 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+      n1: 262144 0x121564: stbi_load_from_file (stb_image.h:1383)
+       n2: 262144 0x121564: stbi_load (stb_image.h:1373)
+        n0: 262144 0x10A80F: main (tepe_bellek.c:48)
+        n0: 0 in 1 place, below massif's threshold (1.00%)
+ n0: 4568 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=14
+#-----------
+time=15385104
+mem_heap_B=893912
+mem_heap_extra_B=56
+mem_stacks_B=9392
+heap_tree=empty
+#-----------
+snapshot=15
+#-----------
+time=16632088
+mem_heap_B=631256
+mem_heap_extra_B=48
+mem_stacks_B=5200
+heap_tree=detailed
+n2: 631256 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 626688 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 626688 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 626688 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 626688 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 626688 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 626688 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 626688 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 626688 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 626688 0x121564: stbi_load (stb_image.h:1373)
+          n0: 524288 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n0: 4568 in 5 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=16
+#-----------
+time=17460384
+mem_heap_B=1024984
+mem_heap_extra_B=64
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=17
+#-----------
+time=18511488
+mem_heap_B=1024984
+mem_heap_extra_B=64
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=18
+#-----------
+time=19562592
+mem_heap_B=1024984
+mem_heap_extra_B=64
+mem_stacks_B=9384
+heap_tree=detailed
+n4: 1024984 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 626688 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 626688 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 626688 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 626688 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 626688 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 626688 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 626688 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 626688 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 626688 0x121564: stbi_load (stb_image.h:1373)
+          n0: 524288 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 262656 0x11BE75: stbi__malloc (stb_image.h:989)
+  n1: 262656 0x11BE75: stbi_zlib_decode_malloc_guesssize_headerflag (stb_image.h:4546)
+   n1: 262656 0x11C378: stbi__parse_png_file (stb_image.h:5209)
+    n1: 262656 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 262656 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 262656 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 262656 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 262656 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 262656 0x121564: stbi_load (stb_image.h:1373)
+          n0: 262656 0x10A80F: main (tepe_bellek.c:48)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 131072 0x11CAE4: stbi__parse_png_file (stb_image.h:5193)
+  n1: 131072 0x11D52C: stbi__do_png (stb_image.h:5269)
+   n1: 131072 0x11D52C: stbi__png_load (stb_image.h:5301)
+    n1: 131072 0x11D52C: stbi__load_main (stb_image.h:1149)
+     n1: 131072 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+      n1: 131072 0x121564: stbi_load_from_file (stb_image.h:1383)
+       n2: 131072 0x121564: stbi_load (stb_image.h:1373)
+        n0: 131072 0x10A80F: main (tepe_bellek.c:48)
+        n0: 0 in 1 place, below massif's threshold (1.00%)
+ n0: 4568 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=19
+#-----------
+time=20613696
+mem_heap_B=1024984
+mem_heap_extra_B=64
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=20
+#-----------
+time=21995392
+mem_heap_B=893400
+mem_heap_extra_B=56
+mem_stacks_B=5200
+heap_tree=empty
+#-----------
+snapshot=21
+#-----------
+time=22947664
+mem_heap_B=1287128
+mem_heap_extra_B=72
+mem_stacks_B=9392
+heap_tree=empty
+#-----------
+snapshot=22
+#-----------
+time=23998768
+mem_heap_B=1287128
+mem_heap_extra_B=72
+mem_stacks_B=9392
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=25438248
+mem_heap_B=1156056
+mem_heap_extra_B=64
+mem_stacks_B=5200
+heap_tree=empty
+#-----------
+snapshot=24
+#-----------
+time=26926712
+mem_heap_B=1549272
+mem_heap_extra_B=80
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=25
+#-----------
+time=27977816
+mem_heap_B=1549272
+mem_heap_extra_B=80
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=26
+#-----------
+time=29028920
+mem_heap_B=1549272
+mem_heap_extra_B=80
+mem_stacks_B=9376
+heap_tree=detailed
+n4: 1549272 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1150976 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 1150976 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 1150976 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 1150976 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 1150976 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 1150976 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 1150976 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 1150976 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 1150976 0x121564: stbi_load (stb_image.h:1373)
+          n0: 1048576 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 262656 0x11BE75: stbi__malloc (stb_image.h:989)
+  n1: 262656 0x11BE75: stbi_zlib_decode_malloc_guesssize_headerflag (stb_image.h:4546)
+   n1: 262656 0x11C378: stbi__parse_png_file (stb_image.h:5209)
+    n1: 262656 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 262656 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 262656 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 262656 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 262656 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 262656 0x121564: stbi_load (stb_image.h:1373)
+          n0: 262656 0x10A80F: main (tepe_bellek.c:48)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 131072 0x11CAE4: stbi__parse_png_file (stb_image.h:5193)
+  n1: 131072 0x11D52C: stbi__do_png (stb_image.h:5269)
+   n1: 131072 0x11D52C: stbi__png_load (stb_image.h:5301)
+    n1: 131072 0x11D52C: stbi__load_main (stb_image.h:1149)
+     n1: 131072 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+      n1: 131072 0x121564: stbi_load_from_file (stb_image.h:1383)
+       n2: 131072 0x121564: stbi_load (stb_image.h:1373)
+        n0: 131072 0x10A80F: main (tepe_bellek.c:48)
+        n0: 0 in 1 place, below massif's threshold (1.00%)
+ n0: 4568 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=27
+#-----------
+time=30342800
+mem_heap_B=1549272
+mem_heap_extra_B=80
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=28
+#-----------
+time=31295672
+mem_heap_B=1548760
+mem_heap_extra_B=80
+mem_stacks_B=5216
+heap_tree=empty
+#-----------
+snapshot=29
+#-----------
+time=31991280
+mem_heap_B=1811416
+mem_heap_extra_B=88
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=32844720
+mem_heap_B=1811416
+mem_heap_extra_B=88
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=31
+#-----------
+time=33698160
+mem_heap_B=1811416
+mem_heap_extra_B=88
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=32
+#-----------
+time=34551600
+mem_heap_B=1811416
+mem_heap_extra_B=88
+mem_stacks_B=9392
+heap_tree=empty
+#-----------
+snapshot=33
+#-----------
+time=35515880
+mem_heap_B=1680344
+mem_heap_extra_B=80
+mem_stacks_B=5200
+heap_tree=empty
+#-----------
+snapshot=34
+#-----------
+time=36905512
+mem_heap_B=2073560
+mem_heap_extra_B=96
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=35
+#-----------
+time=37758952
+mem_heap_B=2073560
+mem_heap_extra_B=96
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=36
+#-----------
+time=38612392
+mem_heap_B=2073560
+mem_heap_extra_B=96
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=37
+#-----------
+time=39545048
+mem_heap_B=2073048
+mem_heap_extra_B=96
+mem_stacks_B=5216
+heap_tree=empty
+#-----------
+snapshot=38
+#-----------
+time=40240656
+mem_heap_B=2335704
+mem_heap_extra_B=104
+mem_stacks_B=9392
+heap_tree=empty
+#-----------
+snapshot=39
+#-----------
+time=41094096
+mem_heap_B=2335704
+mem_heap_extra_B=104
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=40
+#-----------
+time=41947536
+mem_heap_B=2335704
+mem_heap_extra_B=104
+mem_stacks_B=9392
+heap_tree=empty
+#-----------
+snapshot=41
+#-----------
+time=42800976
+mem_heap_B=2335704
+mem_heap_extra_B=104
+mem_stacks_B=9392
+heap_tree=empty
+#-----------
+snapshot=42
+#-----------
+time=44126520
+mem_heap_B=2204632
+mem_heap_extra_B=96
+mem_stacks_B=5200
+heap_tree=detailed
+n3: 2204632 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1937408 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 1937408 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 1937408 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 1937408 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 1937408 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 1937408 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 1937408 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 1937408 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 1937408 0x121564: stbi_load (stb_image.h:1373)
+          n0: 1835008 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 262656 0x11BE75: stbi__malloc (stb_image.h:989)
+  n1: 262656 0x11BE75: stbi_zlib_decode_malloc_guesssize_headerflag (stb_image.h:4546)
+   n1: 262656 0x11C378: stbi__parse_png_file (stb_image.h:5209)
+    n1: 262656 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 262656 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 262656 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 262656 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 262656 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 262656 0x121564: stbi_load (stb_image.h:1373)
+          n0: 262656 0x10A80F: main (tepe_bellek.c:48)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+ n0: 4568 in 4 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=43
+#-----------
+time=45225912
+mem_heap_B=2728920
+mem_heap_extra_B=112
+mem_stacks_B=9376
+heap_tree=detailed
+n4: 2728920 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2199552 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 2199552 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 2199552 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 2199552 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 2199552 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 2199552 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 2199552 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 2199552 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 2199552 0x121564: stbi_load (stb_image.h:1373)
+          n0: 2097152 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 262656 0x11BE75: stbi__malloc (stb_image.h:989)
+  n1: 262656 0x11BE75: stbi_zlib_decode_malloc_guesssize_headerflag (stb_image.h:4546)
+   n1: 262656 0x11C378: stbi__parse_png_file (stb_image.h:5209)
+    n1: 262656 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 262656 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 262656 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 262656 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 262656 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 262656 0x121564: stbi_load (stb_image.h:1373)
+          n0: 262656 0x10A80F: main (tepe_bellek.c:48)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 262144 0x11CAE4: stbi__parse_png_file (stb_image.h:5193)
+  n1: 262144 0x11D52C: stbi__do_png (stb_image.h:5269)
+   n1: 262144 0x11D52C: stbi__png_load (stb_image.h:5301)
+    n1: 262144 0x11D52C: stbi__load_main (stb_image.h:1149)
+     n1: 262144 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+      n1: 262144 0x121564: stbi_load_from_file (stb_image.h:1383)
+       n2: 262144 0x121564: stbi_load (stb_image.h:1373)
+        n0: 262144 0x10A80F: main (tepe_bellek.c:48)
+        n0: 0 in 1 place, below massif's threshold (1.00%)
+ n0: 4568 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=44
+#-----------
+time=46079352
+mem_heap_B=2728920
+mem_heap_extra_B=112
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=45
+#-----------
+time=46932792
+mem_heap_B=2728920
+mem_heap_extra_B=112
+mem_stacks_B=9392
+heap_tree=empty
+#-----------
+snapshot=46
+#-----------
+time=47786232
+mem_heap_B=2728920
+mem_heap_extra_B=112
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=47
+#-----------
+time=48639672
+mem_heap_B=2728920
+mem_heap_extra_B=112
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=48
+#-----------
+time=49493112
+mem_heap_B=2728920
+mem_heap_extra_B=112
+mem_stacks_B=9376
+heap_tree=detailed
+n4: 2728920 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2199552 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 2199552 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 2199552 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 2199552 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 2199552 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 2199552 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 2199552 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 2199552 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 2199552 0x121564: stbi_load (stb_image.h:1373)
+          n0: 2097152 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 262656 0x11BE75: stbi__malloc (stb_image.h:989)
+  n1: 262656 0x11BE75: stbi_zlib_decode_malloc_guesssize_headerflag (stb_image.h:4546)
+   n1: 262656 0x11C378: stbi__parse_png_file (stb_image.h:5209)
+    n1: 262656 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 262656 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 262656 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 262656 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 262656 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 262656 0x121564: stbi_load (stb_image.h:1373)
+          n0: 262656 0x10A80F: main (tepe_bellek.c:48)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 262144 0x11CAE4: stbi__parse_png_file (stb_image.h:5193)
+  n1: 262144 0x11D52C: stbi__do_png (stb_image.h:5269)
+   n1: 262144 0x11D52C: stbi__png_load (stb_image.h:5301)
+    n1: 262144 0x11D52C: stbi__load_main (stb_image.h:1149)
+     n1: 262144 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+      n1: 262144 0x121564: stbi_load_from_file (stb_image.h:1383)
+       n2: 262144 0x121564: stbi_load (stb_image.h:1373)
+        n0: 262144 0x10A80F: main (tepe_bellek.c:48)
+        n0: 0 in 1 place, below massif's threshold (1.00%)
+ n0: 4568 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=49
+#-----------
+time=50509552
+mem_heap_B=2466264
+mem_heap_extra_B=104
+mem_stacks_B=5200
+heap_tree=empty
+#-----------
+snapshot=50
+#-----------
+time=52890072
+mem_heap_B=4820992
+mem_heap_extra_B=88
+mem_stacks_B=11872
+heap_tree=empty
+#-----------
+snapshot=51
+#-----------
+time=52890072
+mem_heap_B=4820992
+mem_heap_extra_B=88
+mem_stacks_B=11872
+heap_tree=detailed
+n3: 4820992 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2461696 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 2461696 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 2461696 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 2461696 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 2461696 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 2461696 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 2461696 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 2461696 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 2461696 0x121564: stbi_load (stb_image.h:1373)
+          n0: 2359296 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 2359296 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 2359296 0x10A86F: main (tepe_bellek.c:54)
+ n0: 0 in 5 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=52
+#-----------
+time=52992688
+mem_heap_B=4923408
+mem_heap_extra_B=96
+mem_stacks_B=11872
+heap_tree=detailed
+n4: 4923408 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2461696 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 2461696 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 2461696 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 2461696 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 2461696 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 2461696 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 2461696 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 2461696 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 2461696 0x121564: stbi_load (stb_image.h:1373)
+          n0: 2359296 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 2359296 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 2359296 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102416 0x10ADB5: kosu_yap (kosu.c:56)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n0: 0 in 5 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=53
+#-----------
+time=53095304
+mem_heap_B=5025824
+mem_heap_extra_B=104
+mem_stacks_B=11872
+heap_tree=detailed
+n5: 5025824 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2461696 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 2461696 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 2461696 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 2461696 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 2461696 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 2461696 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 2461696 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 2461696 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 2461696 0x121564: stbi_load (stb_image.h:1373)
+          n0: 2359296 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 2359296 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 2359296 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102416 0x10AC2D: kosu_yap (kosu.c:57)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102416 0x10ADB5: kosu_yap (kosu.c:56)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n0: 0 in 5 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=54
+#-----------
+time=53197904
+mem_heap_B=5128224
+mem_heap_extra_B=112
+mem_stacks_B=11872
+heap_tree=detailed
+n6: 5128224 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2461696 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 2461696 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 2461696 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 2461696 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 2461696 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 2461696 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 2461696 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 2461696 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 2461696 0x121564: stbi_load (stb_image.h:1373)
+          n0: 2359296 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 2359296 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 2359296 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102416 0x10AC2D: kosu_yap (kosu.c:57)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102416 0x10ADB5: kosu_yap (kosu.c:56)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102400 0x10AC3A: kosu_yap (kosu.c:58)
+  n0: 102400 0x10A86F: main (tepe_bellek.c:54)
+ n0: 0 in 5 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=55
+#-----------
+time=53753104
+mem_heap_B=5143084
+mem_heap_extra_B=7052
+mem_stacks_B=13144
+heap_tree=empty
+#-----------
+snapshot=56
+#-----------
+time=54308304
+mem_heap_B=5155956
+mem_heap_extra_B=14268
+mem_stacks_B=13264
+heap_tree=empty
+#-----------
+snapshot=57
+#-----------
+time=54622160
+mem_heap_B=5164708
+mem_heap_extra_B=17372
+mem_stacks_B=13296
+heap_tree=detailed
+n6: 5164708 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2461696 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 2461696 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 2461696 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 2461696 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 2461696 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 2461696 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 2461696 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 2461696 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 2461696 0x121564: stbi_load (stb_image.h:1373)
+          n0: 2359296 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 2359296 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 2359296 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102416 0x10AC2D: kosu_yap (kosu.c:57)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102416 0x10ADB5: kosu_yap (kosu.c:56)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102400 0x10AC3A: kosu_yap (kosu.c:58)
+  n0: 102400 0x10A86F: main (tepe_bellek.c:54)
+ n0: 36484 in 11 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=58
+#-----------
+time=55177360
+mem_heap_B=5180526
+mem_heap_extra_B=24258
+mem_stacks_B=13264
+heap_tree=empty
+#-----------
+snapshot=59
+#-----------
+time=55732560
+mem_heap_B=5191293
+mem_heap_extra_B=31251
+mem_stacks_B=13184
+heap_tree=empty
+#-----------
+snapshot=60
+#-----------
+time=56287760
+mem_heap_B=5178787
+mem_heap_extra_B=25925
+mem_stacks_B=13336
+heap_tree=empty
+#-----------
+snapshot=61
+#-----------
+time=56842976
+mem_heap_B=5187115
+mem_heap_extra_B=30965
+mem_stacks_B=13104
+heap_tree=empty
+#-----------
+snapshot=62
+#-----------
+time=57398176
+mem_heap_B=5190153
+mem_heap_extra_B=32967
+mem_stacks_B=12992
+heap_tree=empty
+#-----------
+snapshot=63
+#-----------
+time=57953496
+mem_heap_B=5192179
+mem_heap_extra_B=34229
+mem_stacks_B=13424
+heap_tree=empty
+#-----------
+snapshot=64
+#-----------
+time=58508696
+mem_heap_B=5194002
+mem_heap_extra_B=35494
+mem_stacks_B=13248
+heap_tree=empty
+#-----------
+snapshot=65
+#-----------
+time=59063896
+mem_heap_B=5195554
+mem_heap_extra_B=36590
+mem_stacks_B=13736
+heap_tree=empty
+#-----------
+snapshot=66
+#-----------
+time=59267840
+mem_heap_B=5196577
+mem_heap_extra_B=36967
+mem_stacks_B=13864
+heap_tree=detailed
+n6: 5196577 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2461696 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 2461696 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 2461696 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 2461696 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 2461696 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 2461696 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 2461696 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 2461696 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 2461696 0x121564: stbi_load (stb_image.h:1373)
+          n0: 2359296 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 2359296 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 2359296 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102416 0x10AC2D: kosu_yap (kosu.c:57)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102416 0x10ADB5: kosu_yap (kosu.c:56)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102400 0x10AC3A: kosu_yap (kosu.c:58)
+  n0: 102400 0x10A86F: main (tepe_bellek.c:54)
+ n0: 68353 in 23 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=67
+#-----------
+time=59823040
+mem_heap_B=5198156
+mem_heap_extra_B=38092
+mem_stacks_B=13208
+heap_tree=empty
+#-----------
+snapshot=68
+#-----------
+time=60378240
+mem_heap_B=5199126
+mem_heap_extra_B=38778
+mem_stacks_B=13184
+heap_tree=empty
+#-----------
+snapshot=69
+#-----------
+time=60933440
+mem_heap_B=5200582
+mem_heap_extra_B=39874
+mem_stacks_B=13544
+heap_tree=empty
+#-----------
+snapshot=70
+#-----------
+time=61488696
+mem_heap_B=5200814
+mem_heap_extra_B=40026
+mem_stacks_B=13424
+heap_tree=empty
+#-----------
+snapshot=71
+#-----------
+time=62044072
+mem_heap_B=5207316
+mem_heap_extra_B=42292
+mem_stacks_B=13344
+heap_tree=empty
+#-----------
+snapshot=72
+#-----------
+time=62599272
+mem_heap_B=5223906
+mem_heap_extra_B=44422
+mem_stacks_B=13472
+heap_tree=empty
+#-----------
+snapshot=73
+#-----------
+time=63134552
+mem_heap_B=5239541
+mem_heap_extra_B=46915
+mem_stacks_B=13488
+heap_tree=detailed
+n6: 5239541 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2461696 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 2461696 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 2461696 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 2461696 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 2461696 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 2461696 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 2461696 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 2461696 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 2461696 0x121564: stbi_load (stb_image.h:1373)
+          n0: 2359296 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 2359296 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 2359296 0x10A86F: main (tepe_bellek.c:54)
+ n0: 111317 in 31 places, all below massif's threshold (1.00%)
+ n1: 102416 0x10AC2D: kosu_yap (kosu.c:57)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102416 0x10ADB5: kosu_yap (kosu.c:56)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102400 0x10AC3A: kosu_yap (kosu.c:58)
+  n0: 102400 0x10A86F: main (tepe_bellek.c:54)
+#-----------
+snapshot=74
+#-----------
+time=63689752
+mem_heap_B=5248896
+mem_heap_extra_B=48864
+mem_stacks_B=13384
+heap_tree=empty
+#-----------
+snapshot=75
+#-----------
+time=64244952
+mem_heap_B=5262669
+mem_heap_extra_B=51355
+mem_stacks_B=13968
+heap_tree=empty
+#-----------
+snapshot=76
+#-----------
+time=64800152
+mem_heap_B=5277982
+mem_heap_extra_B=53202
+mem_stacks_B=13480
+heap_tree=empty
+#-----------
+snapshot=77
+#-----------
+time=65085128
+mem_heap_B=5285760
+mem_heap_extra_B=54392
+mem_stacks_B=13488
+heap_tree=detailed
+n7: 5285760 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2461696 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 2461696 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 2461696 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 2461696 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 2461696 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 2461696 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 2461696 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 2461696 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 2461696 0x121564: stbi_load (stb_image.h:1373)
+          n0: 2359296 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 2359296 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 2359296 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102416 0x10AC2D: kosu_yap (kosu.c:57)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102416 0x10ADB5: kosu_yap (kosu.c:56)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102400 0x10AC3A: kosu_yap (kosu.c:58)
+  n0: 102400 0x10A86F: main (tepe_bellek.c:54)
+ n1: 80848 0x4A88784: CRYPTO_zalloc (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n0: 80848 in 26 places, all below massif's threshold (1.00%)
+ n0: 76688 in 30 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=78
+#-----------
+time=65640328
+mem_heap_B=5296086
+mem_heap_extra_B=56466
+mem_stacks_B=13408
+heap_tree=empty
+#-----------
+snapshot=79
+#-----------
+time=66195528
+mem_heap_B=5312341
+mem_heap_extra_B=58771
+mem_stacks_B=13472
+heap_tree=empty
+#-----------
+snapshot=80
+#-----------
+time=66750728
+mem_heap_B=5325875
+mem_heap_extra_B=60973
+mem_stacks_B=13608
+heap_tree=empty
+#-----------
+snapshot=81
+#-----------
+time=66909752
+mem_heap_B=5324649
+mem_heap_extra_B=61303
+mem_stacks_B=24568
+heap_tree=peak
+n7: 5324649 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2461696 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 2461696 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 2461696 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 2461696 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 2461696 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 2461696 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 2461696 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 2461696 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 2461696 0x121564: stbi_load (stb_image.h:1373)
+          n0: 2359296 0x10A80F: main (tepe_bellek.c:48)
+          n0: 102400 0x10A742: main (tepe_bellek.c:34)
+ n1: 2359296 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 2359296 0x10A86F: main (tepe_bellek.c:54)
+ n1: 118624 0x4A88784: CRYPTO_zalloc (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n0: 118624 in 28 places, all below massif's threshold (1.00%)
+ n1: 102416 0x10AC2D: kosu_yap (kosu.c:57)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102416 0x10ADB5: kosu_yap (kosu.c:56)
+  n0: 102416 0x10A86F: main (tepe_bellek.c:54)
+ n1: 102400 0x10AC3A: kosu_yap (kosu.c:58)
+  n0: 102400 0x10A86F: main (tepe_bellek.c:54)
+ n0: 77801 in 34 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=82
+#-----------
+time=67464984
+mem_heap_B=5335797
+mem_heap_extra_B=63379
+mem_stacks_B=13424
+heap_tree=empty
+#-----------
+snapshot=83
+#-----------
+time=68020472
+mem_heap_B=5345663
+mem_heap_extra_B=65097
+mem_stacks_B=12448
+heap_tree=empty
+#-----------
+snapshot=84
+#-----------
+time=68575992
+mem_heap_B=5345663
+mem_heap_extra_B=65097
+mem_stacks_B=12448
+heap_tree=empty
+#-----------
+snapshot=85
+#-----------
+time=69131480
+mem_heap_B=5345663
+mem_heap_extra_B=65097
+mem_stacks_B=12448
+heap_tree=empty
+#-----------
+snapshot=86
+#-----------
+time=71877648
+mem_heap_B=2986183
+mem_heap_extra_B=65065
+mem_stacks_B=11856
+heap_tree=empty
+#-----------
+snapshot=87
+#-----------
+time=72466536
+mem_heap_B=2420903
+mem_heap_extra_B=65041
+mem_stacks_B=2848
+heap_tree=empty
+#-----------
+snapshot=88
+#-----------
+time=73253472
+mem_heap_B=1634471
+mem_heap_extra_B=65017
+mem_stacks_B=2848
+heap_tree=empty
+#-----------
+snapshot=89
+#-----------
+time=74040408
+mem_heap_B=848039
+mem_heap_extra_B=64993
+mem_stacks_B=2848
+heap_tree=empty
+#-----------
+snapshot=90
+#-----------
+time=74667600
+mem_heap_B=221351
+mem_heap_extra_B=64969
+mem_stacks_B=2848
+heap_tree=empty
+#-----------
+snapshot=91
+#-----------
+time=75222800
+mem_heap_B=90761
+mem_heap_extra_B=46279
+mem_stacks_B=1136
+heap_tree=detailed
+n7: 90761 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n4: 48672 0x4A828E5: OPENSSL_LH_insert (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n2: 34176 0x4A39FA2: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+   n9: 32208 0x4A3A260: ERR_load_strings_const (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+    n0: 14016 in 25 places, all below massif's threshold (1.00%)
+    n1: 2952 0x4C46A3B: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 2952 0x4A3BAD5: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 2952 0x4A8763C: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 2952 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+        n1: 2952 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 2952 0x4A87B2A: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 2952 0x4A3A8BA: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 2952 0x4A3B69C: ERR_set_mark (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 2952 0x49AB1F5: CONF_modules_load_file_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 2952 0x49AB610: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+              n1: 2952 0x4A875BE: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+               n1: 2952 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+                n1: 2952 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                 n1: 2952 0x4A87D83: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                  n1: 2952 0x4A38623: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                   n1: 2952 0x4A5DD8F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                    n1: 2952 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                     n1: 2952 0x10C658: aes_ctr (aes.c:13)
+                      n1: 2952 0x10B94D: hibrit_paketle (bellek.c:127)
+                       n1: 2952 0x10ADEC: kosu_yap (kosu.c:72)
+                        n0: 2952 0x10A86F: main (tepe_bellek.c:54)
+    n1: 2760 0x49387AB: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 2760 0x4A3B9AD: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 2760 0x4A8763C: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 2760 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+        n1: 2760 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 2760 0x4A87B2A: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 2760 0x4A3A8BA: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 2760 0x4A3B69C: ERR_set_mark (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 2760 0x49AB1F5: CONF_modules_load_file_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 2760 0x49AB610: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+              n1: 2760 0x4A875BE: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+               n1: 2760 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+                n1: 2760 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                 n1: 2760 0x4A87D83: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                  n1: 2760 0x4A38623: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                   n1: 2760 0x4A5DD8F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                    n1: 2760 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                     n1: 2760 0x10C658: aes_ctr (aes.c:13)
+                      n1: 2760 0x10B94D: hibrit_paketle (bellek.c:127)
+                       n1: 2760 0x10ADEC: kosu_yap (kosu.c:72)
+                        n0: 2760 0x10A86F: main (tepe_bellek.c:54)
+    n1: 2616 0x4A5EE1B: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 2616 0x4A3B977: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 2616 0x4A8763C: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 2616 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+        n1: 2616 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 2616 0x4A87B2A: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 2616 0x4A3A8BA: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 2616 0x4A3B69C: ERR_set_mark (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 2616 0x49AB1F5: CONF_modules_load_file_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 2616 0x49AB610: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+              n1: 2616 0x4A875BE: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+               n1: 2616 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+                n1: 2616 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                 n1: 2616 0x4A87D83: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                  n1: 2616 0x4A38623: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                   n1: 2616 0x4A5DD8F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                    n1: 2616 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                     n1: 2616 0x10C658: aes_ctr (aes.c:13)
+                      n1: 2616 0x10B94D: hibrit_paketle (bellek.c:127)
+                       n1: 2616 0x10ADEC: kosu_yap (kosu.c:72)
+                        n0: 2616 0x10A86F: main (tepe_bellek.c:54)
+    n1: 2328 0x499D19B: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 2328 0x4A3BA6D: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 2328 0x4A8763C: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 2328 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+        n1: 2328 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 2328 0x4A87B2A: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 2328 0x4A3A8BA: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 2328 0x4A3B69C: ERR_set_mark (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 2328 0x49AB1F5: CONF_modules_load_file_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 2328 0x49AB610: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+              n1: 2328 0x4A875BE: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+               n1: 2328 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+                n1: 2328 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                 n1: 2328 0x4A87D83: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                  n1: 2328 0x4A38623: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                   n1: 2328 0x4A5DD8F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                    n1: 2328 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                     n1: 2328 0x10C658: aes_ctr (aes.c:13)
+                      n1: 2328 0x10B94D: hibrit_paketle (bellek.c:127)
+                       n1: 2328 0x10ADEC: kosu_yap (kosu.c:72)
+                        n0: 2328 0x10A86F: main (tepe_bellek.c:54)
+    n1: 2112 0x498F27B: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 2112 0x4A3BA87: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 2112 0x4A8763C: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 2112 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+        n1: 2112 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 2112 0x4A87B2A: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 2112 0x4A3A8BA: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 2112 0x4A3B69C: ERR_set_mark (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 2112 0x49AB1F5: CONF_modules_load_file_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 2112 0x49AB610: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+              n1: 2112 0x4A875BE: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+               n1: 2112 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+                n1: 2112 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                 n1: 2112 0x4A87D83: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                  n1: 2112 0x4A38623: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                   n1: 2112 0x4A5DD8F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                    n1: 2112 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                     n1: 2112 0x10C658: aes_ctr (aes.c:13)
+                      n1: 2112 0x10B94D: hibrit_paketle (bellek.c:127)
+                       n1: 2112 0x10ADEC: kosu_yap (kosu.c:72)
+                        n0: 2112 0x10A86F: main (tepe_bellek.c:54)
+    n1: 1968 0x4B790DB: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 1968 0x4A3B965: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 1968 0x4A8763C: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 1968 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+        n1: 1968 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 1968 0x4A87B2A: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 1968 0x4A3A8BA: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 1968 0x4A3B69C: ERR_set_mark (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 1968 0x49AB1F5: CONF_modules_load_file_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 1968 0x49AB610: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+              n1: 1968 0x4A875BE: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+               n1: 1968 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+                n1: 1968 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                 n1: 1968 0x4A87D83: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                  n1: 1968 0x4A38623: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                   n1: 1968 0x4A5DD8F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                    n1: 1968 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                     n1: 1968 0x10C658: aes_ctr (aes.c:13)
+                      n1: 1968 0x10B94D: hibrit_paketle (bellek.c:127)
+                       n1: 1968 0x10ADEC: kosu_yap (kosu.c:72)
+                        n0: 1968 0x10A86F: main (tepe_bellek.c:54)
+    n1: 1824 0x49DD8CB: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 1824 0x4A3B9D1: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 1824 0x4A8763C: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 1824 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+        n1: 1824 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 1824 0x4A87B2A: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 1824 0x4A3A8BA: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 1824 0x4A3B69C: ERR_set_mark (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 1824 0x49AB1F5: CONF_modules_load_file_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 1824 0x49AB610: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+              n1: 1824 0x4A875BE: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+               n1: 1824 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+                n1: 1824 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                 n1: 1824 0x4A87D83: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                  n1: 1824 0x4A38623: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                   n1: 1824 0x4A5DD8F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                    n1: 1824 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                     n1: 1824 0x10C658: aes_ctr (aes.c:13)
+                      n1: 1824 0x10B94D: hibrit_paketle (bellek.c:127)
+                       n1: 1824 0x10ADEC: kosu_yap (kosu.c:72)
+                        n0: 1824 0x10A86F: main (tepe_bellek.c:54)
+    n1: 1632 0x4BDE41B: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 1632 0x4A3B9F8: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 1632 0x4A8763C: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 1632 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+        n1: 1632 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 1632 0x4A87B2A: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 1632 0x4A3A8BA: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 1632 0x4A3B69C: ERR_set_mark (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 1632 0x49AB1F5: CONF_modules_load_file_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 1632 0x49AB610: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+              n1: 1632 0x4A875BE: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+               n1: 1632 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+                n1: 1632 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                 n1: 1632 0x4A87D83: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                  n1: 1632 0x4A38623: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                   n1: 1632 0x4A5DD8F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                    n1: 1632 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                     n1: 1632 0x10C658: aes_ctr (aes.c:13)
+                      n1: 1632 0x10B94D: hibrit_paketle (bellek.c:127)
+                       n1: 1632 0x10ADEC: kosu_yap (kosu.c:72)
+                        n0: 1632 0x10A86F: main (tepe_bellek.c:54)
+   n0: 1968 in 2 places, all below massif's threshold (1.00%)
+  n2: 8832 0x4A848F0: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+   n3: 6096 0x4A85140: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+    n2: 2832 0x4A852DC: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 2448 0x4A82BCE: OPENSSL_LH_doall_arg (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n2: 2448 0x4B4B67C: OBJ_NAME_do_all (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 1968 0x4A84EAF: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+        n1: 1968 0x4A5F510: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 1968 0x4A5FA23: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 1968 0x4A5D4D1: EVP_CIPHER_fetch (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 1968 0x4A5E26E: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 1968 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 1968 0x10C658: aes_ctr (aes.c:13)
+              n1: 1968 0x10B94D: hibrit_paketle (bellek.c:127)
+               n1: 1968 0x10ADEC: kosu_yap (kosu.c:72)
+                n0: 1968 0x10A86F: main (tepe_bellek.c:54)
+       n0: 480 in 1 place, below massif's threshold (1.00%)
+     n0: 384 in 4 places, all below massif's threshold (1.00%)
+    n2: 2808 0x4A85284: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 2472 0x4A82BCE: OPENSSL_LH_doall_arg (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n2: 2472 0x4B4B67C: OBJ_NAME_do_all (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 1968 0x4A84EAF: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+        n1: 1968 0x4A5F510: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 1968 0x4A5FA23: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 1968 0x4A5D4D1: EVP_CIPHER_fetch (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 1968 0x4A5E26E: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 1968 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 1968 0x10C658: aes_ctr (aes.c:13)
+              n1: 1968 0x10B94D: hibrit_paketle (bellek.c:127)
+               n1: 1968 0x10ADEC: kosu_yap (kosu.c:72)
+                n0: 1968 0x10A86F: main (tepe_bellek.c:54)
+       n0: 504 in 1 place, below massif's threshold (1.00%)
+     n0: 336 in 4 places, all below massif's threshold (1.00%)
+    n0: 456 in 5 places, all below massif's threshold (1.00%)
+   n1: 2736 0x4A84CE8: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+    n1: 2736 0x4A5EE7B: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 2736 0x4A84468: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 2736 0x4A8417F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 2736 0x4A94036: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+        n1: 2736 0x4A842F7: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n2: 2736 0x4A84698: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 2112 0x4A5F61C: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 2112 0x4A5FA23: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 2112 0x4A5D4D1: EVP_CIPHER_fetch (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 2112 0x4A5E26E: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+              n1: 2112 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+               n1: 2112 0x10C658: aes_ctr (aes.c:13)
+                n1: 2112 0x10B94D: hibrit_paketle (bellek.c:127)
+                 n1: 2112 0x10ADEC: kosu_yap (kosu.c:72)
+                  n0: 2112 0x10A86F: main (tepe_bellek.c:54)
+          n0: 624 in 1 place, below massif's threshold (1.00%)
+  n2: 5424 0x4B4B460: OBJ_NAME_add (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+   n1: 3264 0x4A6D0BB: EVP_add_cipher (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+    n0: 3264 in 136 places, all below massif's threshold (1.00%)
+   n0: 2160 in 56 places, all below massif's threshold (1.00%)
+  n0: 240 in 5 places, all below massif's threshold (1.00%)
+ n4: 15008 0x4A88784: CRYPTO_zalloc (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n2: 5888 0x4A848B6: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+   n3: 4064 0x4A85140: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+    n2: 1888 0x4A852DC: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 1632 0x4A82BCE: OPENSSL_LH_doall_arg (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 1632 0x4B4B67C: OBJ_NAME_do_all (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n0: 1632 in 2 places, all below massif's threshold (1.00%)
+     n0: 256 in 4 places, all below massif's threshold (1.00%)
+    n2: 1872 0x4A85284: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 1648 0x4A82BCE: OPENSSL_LH_doall_arg (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 1648 0x4B4B67C: OBJ_NAME_do_all (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n0: 1648 in 2 places, all below massif's threshold (1.00%)
+     n0: 224 in 4 places, all below massif's threshold (1.00%)
+    n0: 304 in 5 places, all below massif's threshold (1.00%)
+   n1: 1824 0x4A84CE8: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+    n1: 1824 0x4A5EE7B: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 1824 0x4A84468: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 1824 0x4A8417F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 1824 0x4A94036: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+        n1: 1824 0x4A842F7: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n2: 1824 0x4A84698: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 1408 0x4A5F61C: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 1408 0x4A5FA23: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 1408 0x4A5D4D1: EVP_CIPHER_fetch (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 1408 0x4A5E26E: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+              n1: 1408 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+               n1: 1408 0x10C658: aes_ctr (aes.c:13)
+                n1: 1408 0x10B94D: hibrit_paketle (bellek.c:127)
+                 n1: 1408 0x10ADEC: kosu_yap (kosu.c:72)
+                  n0: 1408 0x10A86F: main (tepe_bellek.c:54)
+          n0: 416 in 1 place, below massif's threshold (1.00%)
+  n1: 5504 0x4A95582: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+   n1: 5504 0x4B6B3ED: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+    n1: 5504 0x4A5EFDE: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 5504 0x4A8448D: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 5504 0x4A8417F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 5504 0x4A94036: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+        n1: 5504 0x4A842F7: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n2: 5504 0x4A84698: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 4992 0x4A5F61C: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 4992 0x4A5FA23: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 4992 0x4A5D4D1: EVP_CIPHER_fetch (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 4992 0x4A5E26E: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+              n1: 4992 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+               n1: 4992 0x10C658: aes_ctr (aes.c:13)
+                n1: 4992 0x10B94D: hibrit_paketle (bellek.c:127)
+                 n1: 4992 0x10ADEC: kosu_yap (kosu.c:72)
+                  n0: 4992 0x10A86F: main (tepe_bellek.c:54)
+          n0: 512 in 1 place, below massif's threshold (1.00%)
+  n1: 1848 0x4A95643: CRYPTO_THREAD_lock_new (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+   n0: 1848 in 22 places, all below massif's threshold (1.00%)
+  n0: 1768 in 28 places, all below massif's threshold (1.00%)
+ n3: 11264 0x4A8288F: OPENSSL_LH_insert (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n2: 8192 0x4A39FA2: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+   n2: 8192 0x4A3A260: ERR_load_strings_const (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+    n1: 8192 0x4BBE32B: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 8192 0x4A3BA60: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 8192 0x4A8763C: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 8192 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+        n1: 8192 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 8192 0x4A87B2A: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 8192 0x4A3A8BA: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 8192 0x4A3B69C: ERR_set_mark (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 8192 0x49AB1F5: CONF_modules_load_file_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 8192 0x49AB610: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+              n1: 8192 0x4A875BE: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+               n1: 8192 0x4F03F92: __pthread_once_slow (pthread_once.c:116)
+                n1: 8192 0x4A9574C: CRYPTO_THREAD_run_once (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                 n1: 8192 0x4A87D83: OPENSSL_init_crypto (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                  n1: 8192 0x4A38623: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                   n1: 8192 0x4A5DD8F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                    n1: 8192 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+                     n1: 8192 0x10C658: aes_ctr (aes.c:13)
+                      n1: 8192 0x10B94D: hibrit_paketle (bellek.c:127)
+                       n1: 8192 0x10ADEC: kosu_yap (kosu.c:72)
+                        n0: 8192 0x10A86F: main (tepe_bellek.c:54)
+    n0: 0 in 3 places, all below massif's threshold (1.00%)
+   n0: 0 in 2 places, all below massif's threshold (1.00%)
+  n2: 2048 0x4A848F0: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+   n1: 2048 0x4A84CE8: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+    n1: 2048 0x4A5EE7B: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 2048 0x4A84468: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 2048 0x4A8417F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 2048 0x4A94036: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+        n1: 2048 0x4A842F7: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 2048 0x4A84698: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 2048 0x4A5F61C: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 2048 0x4A5FA23: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 2048 0x4A5D4D1: EVP_CIPHER_fetch (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 2048 0x4A5E26E: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+              n1: 2048 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+               n1: 2048 0x10C658: aes_ctr (aes.c:13)
+                n1: 2048 0x10B94D: hibrit_paketle (bellek.c:127)
+                 n1: 2048 0x10ADEC: kosu_yap (kosu.c:72)
+                  n0: 2048 0x10A86F: main (tepe_bellek.c:54)
+   n0: 0 in 1 place, below massif's threshold (1.00%)
+  n0: 1024 in 2 places, all below massif's threshold (1.00%)
+ n2: 5538 0x4A8A063: CRYPTO_strndup (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n2: 5538 0x4A848D2: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+   n2: 4009 0x4A85140: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+    n2: 2446 0x4A852DC: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 2190 0x4A82BCE: OPENSSL_LH_doall_arg (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n2: 2190 0x4B4B67C: OBJ_NAME_do_all (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 1756 0x4A84EAF: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+        n1: 1756 0x4A5F510: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 1756 0x4A5FA23: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n1: 1756 0x4A5D4D1: EVP_CIPHER_fetch (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+           n1: 1756 0x4A5E26E: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+            n1: 1756 0x4A5E842: EVP_CipherInit_ex (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+             n1: 1756 0x10C658: aes_ctr (aes.c:13)
+              n1: 1756 0x10B94D: hibrit_paketle (bellek.c:127)
+               n1: 1756 0x10ADEC: kosu_yap (kosu.c:72)
+                n0: 1756 0x10A86F: main (tepe_bellek.c:54)
+       n0: 434 in 1 place, below massif's threshold (1.00%)
+     n0: 256 in 4 places, all below massif's threshold (1.00%)
+    n0: 1563 in 6 places, all below massif's threshold (1.00%)
+   n1: 1529 0x4A84CE8: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+    n1: 1529 0x4A5EE7B: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+     n1: 1529 0x4A84468: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+      n1: 1529 0x4A8417F: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+       n1: 1529 0x4A94036: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+        n1: 1529 0x4A842F7: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+         n1: 1529 0x4A84698: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+          n0: 1529 in 2 places, all below massif's threshold (1.00%)
+  n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 5424 0x4B4B418: OBJ_NAME_add (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n0: 5424 in 208 places, all below massif's threshold (1.00%)
+ n1: 4096 0x4EE7294: _IO_file_doallocate (filedoalloc.c:101)
+  n2: 4096 0x4EF75E3: _IO_doallocbuf (genops.c:347)
+   n1: 4096 0x4EF504F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:747)
+    n1: 4096 0x4EF5B6E: _IO_new_file_xsputn (fileops.c:1246)
+     n1: 4096 0x4EF5B6E: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1199)
+      n1: 4096 0x4EC2CC8: __printf_buffer_flush_to_file (printf_buffer_to_file.c:59)
+       n1: 4096 0x4EC2CC8: __printf_buffer_to_file_done (printf_buffer_to_file.c:120)
+        n1: 4096 0x4ECD742: __vfprintf_internal (vfprintf-internal.c:1545)
+         n1: 4096 0x4F99C5C: __printf_chk (printf_chk.c:33)
+          n1: 4096 0x10A8E2: printf (stdio2.h:86)
+           n0: 4096 0x10A8E2: main (tepe_bellek.c:58)
+   n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n0: 759 in 34 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=92
+#-----------
+time=75778000
+mem_heap_B=51872
+mem_heap_extra_B=25640
+mem_stacks_B=536
+heap_tree=empty

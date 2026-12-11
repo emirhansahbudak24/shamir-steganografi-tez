@@ -1,0 +1,826 @@
+desc: --stacks=yes --time-unit=B --massif-out-file=sonuclar/massif/hibrit_100_3_5_t2.out
+cmd: ./araclar/tepe_bellek hibrit 100 3 5 2
+time_unit: B
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=619752
+mem_heap_B=21352
+mem_heap_extra_B=56
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=2
+#-----------
+time=1656144
+mem_heap_B=539368
+mem_heap_extra_B=48
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=3
+#-----------
+time=2460288
+mem_heap_B=539368
+mem_heap_extra_B=48
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=4
+#-----------
+time=3810096
+mem_heap_B=539368
+mem_heap_extra_B=48
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=5
+#-----------
+time=4790400
+mem_heap_B=539368
+mem_heap_extra_B=48
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=6
+#-----------
+time=6061408
+mem_heap_B=539368
+mem_heap_extra_B=48
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=7
+#-----------
+time=6779712
+mem_heap_B=539368
+mem_heap_extra_B=48
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=8
+#-----------
+time=7686104
+mem_heap_B=539368
+mem_heap_extra_B=48
+mem_stacks_B=5200
+heap_tree=empty
+#-----------
+snapshot=9
+#-----------
+time=8936160
+mem_heap_B=801512
+mem_heap_extra_B=56
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=10
+#-----------
+time=9529896
+mem_heap_B=801512
+mem_heap_extra_B=56
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=11
+#-----------
+time=10332552
+mem_heap_B=801512
+mem_heap_extra_B=56
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=12
+#-----------
+time=11220680
+mem_heap_B=801512
+mem_heap_extra_B=56
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=13
+#-----------
+time=12108808
+mem_heap_B=801512
+mem_heap_extra_B=56
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=14
+#-----------
+time=12996936
+mem_heap_B=801512
+mem_heap_extra_B=56
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=15
+#-----------
+time=13937640
+mem_heap_B=539368
+mem_heap_extra_B=48
+mem_stacks_B=5200
+heap_tree=empty
+#-----------
+snapshot=16
+#-----------
+time=14474552
+mem_heap_B=538856
+mem_heap_extra_B=48
+mem_stacks_B=5200
+heap_tree=empty
+#-----------
+snapshot=17
+#-----------
+time=15345336
+mem_heap_B=932584
+mem_heap_extra_B=64
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=18
+#-----------
+time=16364392
+mem_heap_B=932584
+mem_heap_extra_B=64
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=19
+#-----------
+time=17072064
+mem_heap_B=932584
+mem_heap_extra_B=64
+mem_stacks_B=9432
+heap_tree=empty
+#-----------
+snapshot=20
+#-----------
+time=17777984
+mem_heap_B=932584
+mem_heap_extra_B=64
+mem_stacks_B=9384
+heap_tree=detailed
+n4: 932584 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 534288 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 534288 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 534288 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 534288 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 534288 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 534288 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 534288 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 534288 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 534288 0x121564: stbi_load (stb_image.h:1373)
+          n0: 524288 0x10A80F: main (tepe_bellek.c:48)
+          n0: 10000 0x10A742: main (tepe_bellek.c:34)
+ n1: 262656 0x11BE75: stbi__malloc (stb_image.h:989)
+  n1: 262656 0x11BE75: stbi_zlib_decode_malloc_guesssize_headerflag (stb_image.h:4546)
+   n1: 262656 0x11C378: stbi__parse_png_file (stb_image.h:5209)
+    n1: 262656 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 262656 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 262656 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 262656 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 262656 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 262656 0x121564: stbi_load (stb_image.h:1373)
+          n0: 262656 0x10A80F: main (tepe_bellek.c:48)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 131072 0x11CAE4: stbi__parse_png_file (stb_image.h:5193)
+  n1: 131072 0x11D52C: stbi__do_png (stb_image.h:5269)
+   n1: 131072 0x11D52C: stbi__png_load (stb_image.h:5301)
+    n1: 131072 0x11D52C: stbi__load_main (stb_image.h:1149)
+     n1: 131072 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+      n1: 131072 0x121564: stbi_load_from_file (stb_image.h:1383)
+       n2: 131072 0x121564: stbi_load (stb_image.h:1373)
+        n0: 131072 0x10A80F: main (tepe_bellek.c:48)
+        n0: 0 in 1 place, below massif's threshold (1.00%)
+ n0: 4568 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=21
+#-----------
+time=18483904
+mem_heap_B=932584
+mem_heap_extra_B=64
+mem_stacks_B=9384
+heap_tree=empty
+#-----------
+snapshot=22
+#-----------
+time=19301632
+mem_heap_B=801512
+mem_heap_extra_B=56
+mem_stacks_B=5200
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=20264576
+mem_heap_B=1194728
+mem_heap_extra_B=72
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=24
+#-----------
+time=20970496
+mem_heap_B=1194728
+mem_heap_extra_B=72
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=25
+#-----------
+time=21676416
+mem_heap_B=1194728
+mem_heap_extra_B=72
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=26
+#-----------
+time=22382336
+mem_heap_B=1194728
+mem_heap_extra_B=72
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=27
+#-----------
+time=23088256
+mem_heap_B=1194728
+mem_heap_extra_B=72
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=28
+#-----------
+time=24243624
+mem_heap_B=1456872
+mem_heap_extra_B=80
+mem_stacks_B=9376
+heap_tree=detailed
+n4: 1456872 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1058576 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 1058576 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 1058576 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 1058576 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 1058576 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 1058576 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 1058576 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 1058576 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 1058576 0x121564: stbi_load (stb_image.h:1373)
+          n0: 1048576 0x10A80F: main (tepe_bellek.c:48)
+          n0: 10000 in 1 place, below massif's threshold (1.00%)
+ n1: 262656 0x11BE75: stbi__malloc (stb_image.h:989)
+  n1: 262656 0x11BE75: stbi_zlib_decode_malloc_guesssize_headerflag (stb_image.h:4546)
+   n1: 262656 0x11C378: stbi__parse_png_file (stb_image.h:5209)
+    n1: 262656 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 262656 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 262656 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 262656 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 262656 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 262656 0x121564: stbi_load (stb_image.h:1373)
+          n0: 262656 0x10A80F: main (tepe_bellek.c:48)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 131072 0x11CAE4: stbi__parse_png_file (stb_image.h:5193)
+  n1: 131072 0x11D52C: stbi__do_png (stb_image.h:5269)
+   n1: 131072 0x11D52C: stbi__png_load (stb_image.h:5301)
+    n1: 131072 0x11D52C: stbi__load_main (stb_image.h:1149)
+     n1: 131072 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+      n1: 131072 0x121564: stbi_load_from_file (stb_image.h:1383)
+       n2: 131072 0x121564: stbi_load (stb_image.h:1373)
+        n0: 131072 0x10A80F: main (tepe_bellek.c:48)
+        n0: 0 in 1 place, below massif's threshold (1.00%)
+ n0: 4568 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=29
+#-----------
+time=25126024
+mem_heap_B=1456872
+mem_heap_extra_B=80
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=25804424
+mem_heap_B=1456872
+mem_heap_extra_B=80
+mem_stacks_B=11984
+heap_tree=empty
+#-----------
+snapshot=31
+#-----------
+time=26482824
+mem_heap_B=1456872
+mem_heap_extra_B=80
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=32
+#-----------
+time=27161224
+mem_heap_B=1456872
+mem_heap_extra_B=80
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=33
+#-----------
+time=27839624
+mem_heap_B=1456872
+mem_heap_extra_B=80
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=34
+#-----------
+time=28706632
+mem_heap_B=1587944
+mem_heap_extra_B=80
+mem_stacks_B=5408
+heap_tree=empty
+#-----------
+snapshot=35
+#-----------
+time=29746224
+mem_heap_B=1719016
+mem_heap_extra_B=88
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=36
+#-----------
+time=30424624
+mem_heap_B=1719016
+mem_heap_extra_B=88
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=37
+#-----------
+time=31103024
+mem_heap_B=1719016
+mem_heap_extra_B=88
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=38
+#-----------
+time=31781424
+mem_heap_B=1719016
+mem_heap_extra_B=88
+mem_stacks_B=9392
+heap_tree=empty
+#-----------
+snapshot=39
+#-----------
+time=32459824
+mem_heap_B=1719016
+mem_heap_extra_B=88
+mem_stacks_B=9376
+heap_tree=empty
+#-----------
+snapshot=40
+#-----------
+time=33620864
+mem_heap_B=1850088
+mem_heap_extra_B=88
+mem_stacks_B=5408
+heap_tree=detailed
+n3: 1850088 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1582864 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 1582864 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 1582864 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 1582864 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 1582864 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 1582864 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 1582864 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 1582864 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 1582864 0x121564: stbi_load (stb_image.h:1373)
+          n0: 1572864 0x10A80F: main (tepe_bellek.c:48)
+          n0: 10000 in 1 place, below massif's threshold (1.00%)
+ n1: 262656 0x11BE75: stbi__malloc (stb_image.h:989)
+  n1: 262656 0x11BE75: stbi_zlib_decode_malloc_guesssize_headerflag (stb_image.h:4546)
+   n1: 262656 0x11C378: stbi__parse_png_file (stb_image.h:5209)
+    n1: 262656 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 262656 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 262656 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 262656 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 262656 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 262656 0x121564: stbi_load (stb_image.h:1373)
+          n0: 262656 0x10A80F: main (tepe_bellek.c:48)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+ n0: 4568 in 4 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=41
+#-----------
+time=35488624
+mem_heap_B=3155728
+mem_heap_extra_B=64
+mem_stacks_B=11872
+heap_tree=empty
+#-----------
+snapshot=42
+#-----------
+time=36319416
+mem_heap_B=3207684
+mem_heap_extra_B=10372
+mem_stacks_B=13296
+heap_tree=detailed
+n3: 3207684 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1582864 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 1582864 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 1582864 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 1582864 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 1582864 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 1582864 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 1582864 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 1582864 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 1582864 0x121564: stbi_load (stb_image.h:1373)
+          n0: 1572864 0x10A80F: main (tepe_bellek.c:48)
+          n0: 10000 in 1 place, below massif's threshold (1.00%)
+ n1: 1572864 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 1572864 0x10A86F: main (tepe_bellek.c:54)
+ n0: 51956 in 14 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=43
+#-----------
+time=36997816
+mem_heap_B=3223228
+mem_heap_extra_B=18004
+mem_stacks_B=13128
+heap_tree=empty
+#-----------
+snapshot=44
+#-----------
+time=38122832
+mem_heap_B=3250708
+mem_heap_extra_B=32236
+mem_stacks_B=13408
+heap_tree=detailed
+n4: 3250708 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1582864 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 1582864 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 1582864 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 1582864 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 1582864 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 1582864 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 1582864 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 1582864 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 1582864 0x121564: stbi_load (stb_image.h:1373)
+          n0: 1572864 0x10A80F: main (tepe_bellek.c:48)
+          n0: 10000 in 1 place, below massif's threshold (1.00%)
+ n1: 1572864 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 1572864 0x10A86F: main (tepe_bellek.c:54)
+ n0: 57444 in 21 places, all below massif's threshold (1.00%)
+ n2: 37536 0x4A828E5: OPENSSL_LH_insert (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n1: 34176 0x4A39FA2: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+   n0: 34176 in 3 places, all below massif's threshold (1.00%)
+  n0: 3360 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=45
+#-----------
+time=39140464
+mem_heap_B=3244267
+mem_heap_extra_B=30685
+mem_stacks_B=13176
+heap_tree=empty
+#-----------
+snapshot=46
+#-----------
+time=39818880
+mem_heap_B=3247969
+mem_heap_extra_B=33151
+mem_stacks_B=13152
+heap_tree=empty
+#-----------
+snapshot=47
+#-----------
+time=40497280
+mem_heap_B=3250262
+mem_heap_extra_B=34594
+mem_stacks_B=13208
+heap_tree=empty
+#-----------
+snapshot=48
+#-----------
+time=41175680
+mem_heap_B=3252621
+mem_heap_extra_B=36235
+mem_stacks_B=12984
+heap_tree=empty
+#-----------
+snapshot=49
+#-----------
+time=41854080
+mem_heap_B=3254810
+mem_heap_extra_B=37454
+mem_stacks_B=13240
+heap_tree=empty
+#-----------
+snapshot=50
+#-----------
+time=42390992
+mem_heap_B=3255981
+mem_heap_extra_B=38267
+mem_stacks_B=13768
+heap_tree=empty
+#-----------
+snapshot=51
+#-----------
+time=42927904
+mem_heap_B=3257212
+mem_heap_extra_B=39164
+mem_stacks_B=13544
+heap_tree=empty
+#-----------
+snapshot=52
+#-----------
+time=43464824
+mem_heap_B=3258287
+mem_heap_extra_B=39961
+mem_stacks_B=13760
+heap_tree=empty
+#-----------
+snapshot=53
+#-----------
+time=44001808
+mem_heap_B=3259075
+mem_heap_extra_B=40557
+mem_stacks_B=13728
+heap_tree=empty
+#-----------
+snapshot=54
+#-----------
+time=44538720
+mem_heap_B=3269546
+mem_heap_extra_B=42958
+mem_stacks_B=13384
+heap_tree=empty
+#-----------
+snapshot=55
+#-----------
+time=44593064
+mem_heap_B=3272941
+mem_heap_extra_B=43195
+mem_stacks_B=13488
+heap_tree=detailed
+n4: 3272941 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1582864 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 1582864 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 1582864 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 1582864 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 1582864 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 1582864 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 1582864 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 1582864 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 1582864 0x121564: stbi_load (stb_image.h:1373)
+          n0: 1572864 0x10A80F: main (tepe_bellek.c:48)
+          n0: 10000 in 1 place, below massif's threshold (1.00%)
+ n1: 1572864 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 1572864 0x10A86F: main (tepe_bellek.c:54)
+ n0: 71157 in 33 places, all below massif's threshold (1.00%)
+ n2: 46056 0x4A828E5: OPENSSL_LH_insert (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n1: 34176 0x4A39FA2: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+   n0: 34176 in 3 places, all below massif's threshold (1.00%)
+  n0: 11880 in 6 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=56
+#-----------
+time=45129992
+mem_heap_B=3285129
+mem_heap_extra_B=45367
+mem_stacks_B=13336
+heap_tree=empty
+#-----------
+snapshot=57
+#-----------
+time=45669032
+mem_heap_B=3301617
+mem_heap_extra_B=47527
+mem_stacks_B=13488
+heap_tree=empty
+#-----------
+snapshot=58
+#-----------
+time=45712288
+mem_heap_B=3302525
+mem_heap_extra_B=47651
+mem_stacks_B=13488
+heap_tree=detailed
+n5: 3302525 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1582864 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 1582864 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 1582864 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 1582864 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 1582864 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 1582864 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 1582864 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 1582864 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 1582864 0x121564: stbi_load (stb_image.h:1373)
+          n0: 1572864 0x10A80F: main (tepe_bellek.c:48)
+          n0: 10000 in 1 place, below massif's threshold (1.00%)
+ n1: 1572864 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 1572864 0x10A86F: main (tepe_bellek.c:54)
+ n0: 56157 in 32 places, all below massif's threshold (1.00%)
+ n2: 46464 0x4A828E5: OPENSSL_LH_insert (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n1: 34176 0x4A39FA2: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+   n0: 34176 in 3 places, all below massif's threshold (1.00%)
+  n0: 12288 in 6 places, all below massif's threshold (1.00%)
+ n1: 44176 0x4A88784: CRYPTO_zalloc (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n0: 44176 in 26 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=59
+#-----------
+time=46249360
+mem_heap_B=3312564
+mem_heap_extra_B=50140
+mem_stacks_B=13472
+heap_tree=empty
+#-----------
+snapshot=60
+#-----------
+time=46786296
+mem_heap_B=3325404
+mem_heap_extra_B=52108
+mem_stacks_B=13472
+heap_tree=empty
+#-----------
+snapshot=61
+#-----------
+time=46963032
+mem_heap_B=3331882
+mem_heap_extra_B=52702
+mem_stacks_B=13488
+heap_tree=detailed
+n5: 3331882 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1582864 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 1582864 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 1582864 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 1582864 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 1582864 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 1582864 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 1582864 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 1582864 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 1582864 0x121564: stbi_load (stb_image.h:1373)
+          n0: 1572864 0x10A80F: main (tepe_bellek.c:48)
+          n0: 10000 in 1 place, below massif's threshold (1.00%)
+ n1: 1572864 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 1572864 0x10A86F: main (tepe_bellek.c:54)
+ n1: 70352 0x4A88784: CRYPTO_zalloc (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n0: 70352 in 26 places, all below massif's threshold (1.00%)
+ n0: 58594 in 32 places, all below massif's threshold (1.00%)
+ n2: 47208 0x4A828E5: OPENSSL_LH_insert (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n1: 34176 0x4A39FA2: ??? (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+   n0: 34176 in 3 places, all below massif's threshold (1.00%)
+  n0: 13032 in 6 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=62
+#-----------
+time=47499944
+mem_heap_B=3342627
+mem_heap_extra_B=54637
+mem_stacks_B=13896
+heap_tree=empty
+#-----------
+snapshot=63
+#-----------
+time=48036856
+mem_heap_B=3354887
+mem_heap_extra_B=56633
+mem_stacks_B=13432
+heap_tree=empty
+#-----------
+snapshot=64
+#-----------
+time=48168536
+mem_heap_B=3361234
+mem_heap_extra_B=57278
+mem_stacks_B=13544
+heap_tree=detailed
+n5: 3361234 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1582864 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 1582864 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 1582864 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 1582864 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 1582864 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 1582864 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 1582864 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 1582864 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 1582864 0x121564: stbi_load (stb_image.h:1373)
+          n0: 1572864 0x10A80F: main (tepe_bellek.c:48)
+          n0: 10000 in 1 place, below massif's threshold (1.00%)
+ n1: 1572864 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 1572864 0x10A86F: main (tepe_bellek.c:54)
+ n1: 97256 0x4A88784: CRYPTO_zalloc (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n0: 97256 in 26 places, all below massif's threshold (1.00%)
+ n0: 60682 in 32 places, all below massif's threshold (1.00%)
+ n1: 47568 0x4A828E5: OPENSSL_LH_insert (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n0: 47568 in 7 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=65
+#-----------
+time=48705448
+mem_heap_B=3372124
+mem_heap_extra_B=59532
+mem_stacks_B=13376
+heap_tree=empty
+#-----------
+snapshot=66
+#-----------
+time=49230528
+mem_heap_B=3382185
+mem_heap_extra_B=61295
+mem_stacks_B=24568
+heap_tree=peak
+n5: 3382185 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1582864 0x113CB9: stbi__create_png_image_raw (stb_image.h:4714)
+  n1: 1582864 0x11CDEC: stbi__create_png_image (stb_image.h:4870)
+   n1: 1582864 0x11CDEC: stbi__parse_png_file (stb_image.h:5216)
+    n1: 1582864 0x11D52C: stbi__do_png (stb_image.h:5269)
+     n1: 1582864 0x11D52C: stbi__png_load (stb_image.h:5301)
+      n1: 1582864 0x11D52C: stbi__load_main (stb_image.h:1149)
+       n1: 1582864 0x120AA5: stbi__load_and_postprocess_8bit (stb_image.h:1265)
+        n1: 1582864 0x121564: stbi_load_from_file (stb_image.h:1383)
+         n2: 1582864 0x121564: stbi_load (stb_image.h:1373)
+          n0: 1572864 0x10A80F: main (tepe_bellek.c:48)
+          n0: 10000 in 1 place, below massif's threshold (1.00%)
+ n1: 1572864 0x10ABF9: kosu_yap (kosu.c:55)
+  n0: 1572864 0x10A86F: main (tepe_bellek.c:54)
+ n1: 118624 0x4A88784: CRYPTO_zalloc (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n0: 118624 in 28 places, all below massif's threshold (1.00%)
+ n0: 59761 in 36 places, all below massif's threshold (1.00%)
+ n1: 48072 0x4A828E5: OPENSSL_LH_insert (in /usr/lib/x86_64-linux-gnu/libcrypto.so.3)
+  n0: 48072 in 8 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=67
+#-----------
+time=49767440
+mem_heap_B=3392351
+mem_heap_extra_B=63209
+mem_stacks_B=13256
+heap_tree=empty
+#-----------
+snapshot=68
+#-----------
+time=50304544
+mem_heap_B=3403199
+mem_heap_extra_B=65089
+mem_stacks_B=12448
+heap_tree=empty
+#-----------
+snapshot=69
+#-----------
+time=51979576
+mem_heap_B=1830151
+mem_heap_extra_B=65057
+mem_stacks_B=11856
+heap_tree=empty
+#-----------
+snapshot=70
+#-----------
+time=52553576
+mem_heap_B=1279927
+mem_heap_extra_B=65025
+mem_stacks_B=2848
+heap_tree=empty
+#-----------
+snapshot=71
+#-----------
+time=53340512
+mem_heap_B=493495
+mem_heap_extra_B=65001
+mem_stacks_B=2848
+heap_tree=empty
+#-----------
+snapshot=72
+#-----------
+time=53877424
+mem_heap_B=169073
+mem_heap_extra_B=56031
+mem_stacks_B=1280
+heap_tree=empty
+#-----------
+snapshot=73
+#-----------
+time=54414392
+mem_heap_B=64416
+mem_heap_extra_B=31704
+mem_stacks_B=928
+heap_tree=empty
+#-----------
+snapshot=74
+#-----------
+time=54951304
+mem_heap_B=40632
+mem_heap_extra_B=18880
+mem_stacks_B=608
+heap_tree=empty

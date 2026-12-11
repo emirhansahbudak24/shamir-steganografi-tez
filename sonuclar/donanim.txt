@@ -1,0 +1,52 @@
+Mimari:                                  x86_64
+İşlemci işlem-kipi:                      32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Bayt Sıralaması:                         Little Endian
+İşlemciler:                              12
+Çevrimiçi işlemci(ler) listesi:          0-11
+Sağlayıcı Kimliği:                       GenuineIntel
+Modem ismi:                              12th Gen Intel(R) Core(TM) i5-1235U
+İşlemci ailesi:                          6
+Model:                                   154
+Çekirdek başına iş parçacığı:            2
+Soket başına çekirdek:                   10
+Soket(ler):                              1
+Adımlama:                                4
+CPU(s) scaling MHz:                      46%
+İşlemci en yüksek MHz:                   4400,0000
+İşlemci asgari MHz:                      400,0000
+BogoMIPS:                                4992,00
+Bayraklar:                               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l2 cdp_l2 ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdt_a rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni dtherm arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize arch_lbr ibt flush_l1d arch_capabilities
+Sanallaştırma:                           VT-x
+L1d önbelleği:                           352 KiB (10 instances)
+L1i önbelleği:                           576 KiB (10 instances)
+L2 önbelleği:                            6,5 MiB (4 instances)
+L3 önbelleği:                            12 MiB (1 instance)
+NUMA düğümü(leri):                       1
+NUMA düğüm0 işlemci:                     0-11
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Mitigation; Clear Register File
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+Vulnerability indirect target selection: Not affected
+Vulnerability itlb multihit:             Not affected
+Linux emirhan-HUMA-H5-V4-1 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)

@@ -4,7 +4,7 @@ KTÜ YBS bitirme projesi · Emirhan ŞAHBUDAK (435819) · Danışman: Mustafa Bi
 
 Deneyin veri toplama aracıdır. Yöntem: A3 yöntem planı (Bölüm 3) ve danışman geri bildirimi.
 İlk sürüm (mod 251 Shamir, RGB, 2 bit LSB) `v0.1-a3` etiketinde korunmaktadır.
-Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3`, Aşama 3 (gürültü ve kurtarılabilirlik) `v0.4`, Aşama 4 (BOSSbase hazırlığı ve ön deneme) `v0.5` etiketindedir.
+Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3`, Aşama 3 (gürültü ve kurtarılabilirlik) `v0.4`, Aşama 4 (BOSSbase hazırlığı ve ön deneme) `v0.5`, Aşama 5 (bellek içi deney, 1.440 koşu, tepe bellek) `v0.6` etiketindedir.
 
 ## Durum
 
@@ -14,8 +14,77 @@ Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3`, Aşama 3 
 | 2 | AES-256-CTR (OpenSSL) ve hibrit kurgu (Kurgu B), SHA-256, menü ve `make test` | ✔ v0.3 |
 | 3 | Gauss gürültüsü (Box-Muller), BER, kurtarılan PSNR, tohumlu pay seçimi | ✔ v0.4 |
 | 4 | BOSSbase hazırlığı (100 taşıyıcı, 30 ayrık gizli görsel), ön deneme (720 koşu): PSNR 51,14 dB kontrolü, σ = {0; 0,10; 0,15; 0,20} kararı | ✔ v0.5 |
-| 5 | Toplu deney (1.440 koşu), CSV, gecikme; bellek Massif ile ayrı koşuda (`--stacks=yes`) | — |
+| 5 | Bellek içi boru hattı (pilotla birebir), toplu deney (1.440 koşu), gecikme, PSNR/MSE, tepe bellek (Massif, `--stacks=yes`) | ✔ v0.6 |
 | 6 | İstatistik analizi (Python, SciPy) | — |
+
+## v0.5 → v0.6: asıl deney (Aşama 5)
+
+Dosya tabanlı kodda bir koşunun süresinin ~%99'u PNG okuma/yazmadır; gecikme ölçümü (A3 3.4) bunu içermemelidir.
+Bu yüzden yöntemlerin bütün adımları bellekte yeniden kuruldu ve dosya tabanlı kodla **aynı tohumda aynı çıktıyı**
+verdiği gösterildi; deney bu bellek içi kodla yapıldı.
+
+| Dosya | Görev |
+|---|---|
+| `lagrange.c`, `sss.h`, `sss_decode.c` | `lagrange_katsayilari` (L_i(0) bir kez, yalnızca x'lere bağlı), `lagrange_birlestir` (bayt başına k çarpım); `sss_birlestir` bunları kullanır |
+| `bellek.c`, `bellek.h` | `havuz_yukle` / `havuz_birak` (100 taşıyıcı bir kez belleğe), `bellek_gom` / `bellek_cikar`; `dogrudan_paylastir` / `dogrudan_birlestir`; `hibrit_paketle` / `hibrit_coz` (x = payın bilinen numarası). `sss_encode` / `hibrit_encode` ile aynı sırada `rand()` tüketir |
+| `kosu.c`, `kosu.h` | `kosu_yap`: bir koşu tamamen bellekte (taşıyıcı ve pay seçimi → gömme → taşıyıcı başına PSNR/MSE/değişen piksel → gürültü → kurtarma → BER, kurtarılan PSNR, SHA-256); gömme ve çıkarma süresi ayrı ayrı (`clock_gettime(CLOCK_MONOTONIC)`) |
+| `araclar/dogrula.c` | Pilotun 720 koşusunu `kosu_yap` ile yeniden yapar, `pilot.csv` ve `pilot_tasiyici.csv` ile satır satır karşılaştırır |
+| `araclar/deney_surucu.c` | Asıl deney: 12 senaryo × σ {0; 0,10; 0,15; 0,20} × 30 tekrar = 1.440 koşu |
+| `araclar/tepe_bellek.c`, `tepe_bellek.sh` | Tepe bellek: tek koşu (σ = 0, yalnızca koşunun taşıyıcıları yüklenir), Valgrind Massif altında `--stacks=yes --time-unit=B`; 12 senaryo × 5 tekrar |
+| `sonuclar/deney.csv`, `deney_tasiyici.csv`, `deney_ozet.txt` | Ham sonuçlar (A3 Adım 8 alanları + taşıyıcı sayısı, değişen piksel), σ = 0'da her stego taşıyıcı (gömülen bayt, doluluk, PSNR, beklenen PSNR, MSE, değişen piksel), özet |
+| `sonuclar/bellek.csv`, `sonuclar/massif/` | Tepe bellek (yığın + ek yük + yığıt), Massif ham çıktıları |
+| `sonuclar/donanim.txt` | İşlemci, çekirdek, derleyici ve OpenSSL sürümü (A3 3.7: ölçümler bu ortama bağlıdır) |
+| `testler/` | `lagrange_test`, `bellek_gom_test`, `bellek_dogrudan_test`, `bellek_hibrit_test` |
+| `Makefile` | `make deney`, `make test_bossbase`; `make test` 17 test dosyası |
+
+```sh
+make deney
+./araclar/dogrula 10            # bellek içi kod = dosya tabanlı pilot (önce make pilot && ./araclar/pilot 10 > /dev/null)
+./araclar/deney_surucu 30       # ~2 dk; bilgisayar prizde, başka ağır program açık değilken (süreler ölçülür)
+bash araclar/tepe_bellek.sh 5   # ~2 dk; Valgrind gerekir (sudo apt install valgrind)
+```
+
+Deney tasarımı:
+- Tekrar t (1..30): **tohum = 1000 + t** (pilotun 1..10 tohumlarından ayrı: σ kararı pilottan alındı, deney ondan bağımsızdır),
+  gizli görsel `gizli<t>`, gürültü tohumu tohum + 10⁶.
+- Aynı tohumla doğrudan ve hibrit koşular aynı taşıyıcı başlangıcını, aynı k payı ve aynı gürültü dizisini kullanır:
+  eşleşmiş karşılaştırma (Wilcoxon) için çiftler.
+- Gömme süresi: paylaştırma/paketleme (AES dahil) + LSB gömme. Çıkarma süresi: LSB çıkarma + birleştirme/çözme.
+  Bellek ayırma, gürültü ve ölçüm süreye dahil değildir. Ölçümden önce kaydedilmeyen iki ısınma koşusu yapılır.
+- Tepe bellek ayrı koşularla ölçülür (Massif programı yavaşlatır; danışman yorumu 20), yalnızca gömme ve çıkarma (σ = 0).
+
+Sonuçlar (30 tekrar, medyan; ayrıntı `sonuclar/deney_ozet.txt`):
+
+| Senaryo | Taşıyıcı (D / H) | Değişen piksel (D / H) | Gömme ms (D / H) | Çıkarma ms (D / H) | Tepe bellek KB (D / H) |
+|---|---|---|---|---|---|
+| 32×32 (3,5) | 5 / 6 | 20.500 / 4.806 | 0,196 / 0,079 | 0,026 / 0,016 | 2.722 / 3.363 |
+| 32×32 (5,8) | 8 / 9 | 32.739 / 5.186 | 0,483 / 0,114 | 0,044 / 0,026 | 4.261 / 4.893 |
+| 100×100 (3,5) | 5 / 6 | 199.923 / 40.700 | 1,137 / 0,107 | 0,246 / 0,049 | 2.810 / 3.399 |
+| 100×100 (5,8) | 8 / 9 | 320.178 / 41.112 | 3,850 / 0,228 | 0,459 / 0,064 | 4.397 / 4.934 |
+| 320×320 (3,5) | 20 / 9 | 2.048.252 / 410.496 | 11,523 / 0,645 | 2,482 / 0,398 | 11.380 / 5.296 |
+| 320×320 (5,8) | 32 / 12 | 3.277.023 / 410.888 | 37,924 / 0,759 | 4,297 / 0,410 | 18.010 / 6.833 |
+
+Birebir kurtarma (SHA-256 eşleşmesi, 30 koşuda):
+
+| σ | 32×32 (3,5) | 32×32 (5,8) | 100×100 (3,5) | 100×100 (5,8) | 320×320 (3,5) | 320×320 (5,8) |
+|---|---|---|---|---|---|---|
+| 0 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 |
+| 0,10 | 30 / 29 | 29 / 29 | 24 / 27 | 19 / 27 | 8 / 18 | 1 / 18 |
+| 0,15 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 0,20 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+(D: doğrudan, H: hibrit.) Gözlemler (istatistiksel sınama Aşama 6'da):
+- Hibrit yöntem her senaryoda 4–8 kat daha az piksel değiştirir ve her senaryoda daha hızlıdır (gömmede 2,5–50 kat):
+  doğrudan yöntemde Shamir her bayta (bayt × n × k işlem), hibritte yalnızca 32 baytlık anahtara uygulanır.
+- Taşıyıcı sayısı ve tepe bellek aynı kesişimi gösterir: 32×32 ve 100×100'de hibrit 1 taşıyıcı (%12–24 bellek) fazla,
+  320×320'de 2,2–2,7 kat az taşıyıcı ve 2,1–2,6 kat az bellek. Tepe bellek ≈ taşıyıcı sayısı × 512 KB (orijinal + stego kopyası)
+  + ~200 KB; tekrarlar arasında değişmez (en büyük std 18 KB), A3 3.5 gereği betimleyici raporlanır.
+- σ = 0,15 ve 0,20'de iki yöntem de birebir kurtaramaz; doğrudan yöntem kademeli bozulur (medyan BER %0,8–1,6 ve %11–19),
+  hibrit çöker (medyan BER %25–50: anahtar ya da nonce'taki tek bit hatası görselin tamamını kaybettirir).
+- Koşu düzeyindeki ortalama PSNR hibritte, neredeyse boş anahtar payı taşıyıcıları (33 bayt, ~80 dB) nedeniyle yüksek çıkar;
+  PSNR bu yüzden taşıyıcı başına doluluk oranıyla birlikte (`deney_tasiyici.csv`) raporlanacaktır (danışman yorumu 23).
+- Kısıt: uygulama bütün taşıyıcıları ve stego kopyalarını aynı anda bellekte tutar; mutlak bellek değerleri bu tasarıma aittir,
+  iki yöntem aynı tasarımla ölçüldüğünden göreli karşılaştırma geçerlidir.
 
 ## v0.4 → v0.5: BOSSbase hazırlığı ve ön deneme (Aşama 4)
 
@@ -153,6 +222,19 @@ Notlar:
 | Gömme/çıkarma dosya işleriyle iç içe | `stego_gomme` / `stego_cikarma` dosyadan bağımsız; değişen piksel sayısını döndürür | Süre ölçümü ve toplam gömme maliyeti (danışman geri bildirimi) |
 | PSNR sabit iki dosya, RGB | `psnr(yol1, yol2)` gri; `psnr_hesapla` (bellekte), `beklenen_psnr(φ)` = 10·log10(255² / 0,5φ) | PSNR doluluk oranıyla raporlanır ve analitik değerle kontrol edilir (danışman geri bildirimi) |
 
+## Doğrulama (v0.6)
+
+- Lagrange ön hesabı: her seçimde eski `lagrange_interpolasyon` ile aynı sonuç; 320×320 (5,8) birleştirme 18–25 kat hızlı
+  (iki ölçüm: 129,6 → 5,2 ms ve 63,6 → 3,6 ms; mutlak süre makinenin o anki durumuna bağlı)
+- Bellekte gömme: `bellek_gom` çıktıları dosya tabanlı `hibrit_veri_gom` PNG'leriyle piksel piksel aynı
+- `dogrudan_paylastir`: aynı tohumda `sss_encode` PNG paylarıyla bayt bayt aynı ve `rand()` dizisinde aynı yerde durur;
+  (3,5)'in 10 ve (5,8)'in 56 k'lı grubu birebir; tam zincir (paylaştır → göm → çıkar → birleştir) birebir
+- `hibrit_paketle` / `hibrit_coz`: paket, anahtar payları ve stego görseller `hibrit_encode` çıktılarıyla aynı;
+  bütün k'lı gruplar birebir; x baytı bozuk paylarla da birebir (x düzeltmesi)
+- `kosu_yap`: pilotun 720 koşusu (`pilot.csv`, 721 satır) ve 1.290 taşıyıcı satırı (`pilot_tasiyici.csv`) bellekte birebir aynı;
+  720 koşu dosya tabanlı ~10 dk, bellekte ~1–2 dk
+- Valgrind: bellek içi testlerde bellek hatası ve sızıntı yok
+
 ## Doğrulama (v0.4)
 
 - Box-Muller: 1.000.000 sayıda ortalama 0,0007, standart sapma 1,0002; ±1/±2/±3 içinde %68,25 / %95,44 / %99,727 (normal: %68,27 / %95,45 / %99,73)
@@ -185,13 +267,16 @@ Notlar:
 
 ## Derleme ve çalıştırma
 
-Gereken: gcc, make, OpenSSL geliştirme paketi (`sudo apt install libssl-dev`; OpenSSL 3.0.13 ile denendi).
+Gereken: gcc, make, OpenSSL geliştirme paketi (`sudo apt install libssl-dev`; OpenSSL 3.0.13 ile denendi);
+tepe bellek ölçümü için Valgrind (`sudo apt install valgrind`); BOSSbase hazırlığı için Python 3 ve Pillow.
 
 ```sh
 make            # shadowweaver (menü) ve karsilastir
-make test       # 16 test dosyası (Aşama 1, 2 ve 3; sonuncusu ~20 sn)
+make test       # 17 test dosyası (BOSSbase gerekmez; gurultulu_kurtarma ~20 sn)
+make test_bossbase  # bellek içi boru hattı testleri (Aşama 5; BOSSbase havuzu gerekir)
 make pilot      # Aşama 4 ön deneme programı
-make temizle    # derlenmiş programları ve ara_resim/, output_resim/ içeriğini siler
+make deney      # Aşama 5 araçları: dogrula, deney_surucu, tepe_bellek
+make temizle    # derlenmiş programları ve ara_resim/, output_resim/ içeriğini siler (sonuclar/ kalır)
 ./shadowweaver
 ./karsilastir input_resim/mona_320.png output_resim/sss_decode_image.png
 ```
@@ -209,7 +294,7 @@ Menü:
 |---|---|
 | `moduler_aritmetik.c` | GF(2⁸) toplama, çıkarma, çarpma, ters |
 | `sss_polinom.c`, `sss_encode.c` | Shamir paylaştırma |
-| `lagrange.c`, `sss_decode.c` | Lagrange ile f(0); `sss_decode` (menü), `sss_birlestir` (otomatik) |
+| `lagrange.c`, `sss_decode.c` | Lagrange ile f(0) (katsayılar bir kez hesaplanır); `sss_decode` (menü), `sss_birlestir` (otomatik) |
 | `stego_encode.c` | `stego_gomme` (1 bit LSB, değişen piksel sayısı), payı taşıyıcılara bölerek gömme |
 | `stego_decode.c` | `stego_cikarma`, parçaları toplayıp payı yeniden kurma |
 | `psnr.c` | MSE, PSNR, analitik PSNR, BER, kurtarma ölçümü |
@@ -217,12 +302,15 @@ Menü:
 | `hibrit.c` | Hibrit gömme ve kurtarma (anahtar paylaştırma, paket gömme) |
 | `gurultu.c` | Box-Muller, Gauss gürültüsü (bellekte ve dosyada) |
 | `deney.c` | Pay seçimi, yöntemlerin stego dosyalarına gürültü |
-| `araclar/` | `bossbase_hazirla.py` (BOSSbase hazırlığı), `pilot.c` (ön deneme) |
+| `bellek.c` | Taşıyıcı havuzu, bellekte gömme/çıkarma, iki yöntemin bellek içi paylaştırma ve kurtarması |
+| `kosu.c` | Bir deney koşusu (bellekte): gömme, kalite, gürültü, kurtarma, ölçüm ve süre |
+| `araclar/` | `bossbase_hazirla.py` (BOSSbase hazırlığı), `pilot.c` (ön deneme), `dogrula.c` (bellek içi = dosya tabanlı), `deney_surucu.c` (asıl deney), `tepe_bellek.c` / `.sh` (Massif) |
 | `sonuclar/` | Ham CSV çıktıları ve özetler |
 | `menu.c`, `main.c` | Etkileşimli menü (0–9) |
 | `karsilastir.c` | İki görseli bayt bayt karşılaştırma aracı |
-| `testler/` | Birim testleri (`aritmetik`, `sss`, `stego`, `aes`, `anahtar`, `hibrit`, `hibrit_gom`, `hibrit_encode`, `hibrit_decode`, `gauss`, `gurultu`, `ber`, `gurultu_dosya`, `pay_sec`, `sss_birlestir`, `gurultulu_kurtarma`) |
+| `testler/` | Birim testleri (`aritmetik`, `sss`, `stego`, `aes`, `anahtar`, `hibrit`, `hibrit_gom`, `hibrit_encode`, `hibrit_decode`, `gauss`, `gurultu`, `ber`, `gurultu_dosya`, `pay_sec`, `sss_birlestir`, `gurultulu_kurtarma`, `lagrange`; BOSSbase ile: `bellek_gom`, `bellek_dogrudan`, `bellek_hibrit`) |
 | `stb_image.h`, `stb_image_write.h` | Görsel okuma/yazma (Sean Barrett, kamu malı / MIT) |
 
-`input_resim/tasiyici512/` altındaki taşıyıcılar ve `mona_320.png` yalnızca deneme içindir (doğa fotoğraflarından 512×512 gri).
-Deneyde taşıyıcılar ve gizli görseller BOSSbase 1.01'den alınacaktır (Bas vd., 2011).
+`input_resim/tasiyici512/` altındaki taşıyıcılar ve `mona_320.png` yalnızca menü ve birim testleri içindir (doğa fotoğraflarından 512×512 gri).
+Ön deneme ve deneyde taşıyıcılar ve gizli görseller BOSSbase 1.01'den alınır (Bas vd., 2011; https://dde.binghamton.edu/download/ImageDB/BOSSbase_1.01.zip);
+seçilen kimlikler `input_resim/bossbase/secim.csv` dosyasındadır.
