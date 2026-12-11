@@ -77,8 +77,8 @@ Birebir kurtarma (SHA-256 eşleşmesi, 30 koşuda):
 - Hibrit yöntem her senaryoda 4–8 kat daha az piksel değiştirir ve her senaryoda daha hızlıdır (gömmede 2,5–50 kat):
   doğrudan yöntemde Shamir her bayta (bayt × n × k işlem), hibritte yalnızca 32 baytlık anahtara uygulanır.
 - Taşıyıcı sayısı ve tepe bellek aynı kesişimi gösterir: 32×32 ve 100×100'de hibrit 1 taşıyıcı (%12–24 bellek) fazla,
-  320×320'de 2,2–2,7 kat az taşıyıcı ve 2,1–2,6 kat az bellek. Tepe bellek ≈ taşıyıcı sayısı × 512 KB (orijinal + stego kopyası)
-  + ~200 KB; tekrarlar arasında değişmez (en büyük std 18 KB), A3 3.5 gereği betimleyici raporlanır.
+  320×320'de 2,2–2,7 kat az taşıyıcı ve 2,1–2,6 kat az bellek. Tepe bellek ≈ taşıyıcı sayısı × 512 KB (orijinal ve stego kopyası)
+  artı ~200 KB; tekrarlar arasında değişmez (en büyük std 18 KB), A3 3.5 gereği betimleyici raporlanır.
 - σ = 0,15 ve 0,20'de iki yöntem de birebir kurtaramaz; doğrudan yöntem kademeli bozulur (medyan BER %0,8–1,6 ve %11–19),
   hibrit çöker (medyan BER %25–50: anahtar ya da nonce'taki tek bit hatası görselin tamamını kaybettirir).
 - Koşu düzeyindeki ortalama PSNR hibritte, neredeyse boş anahtar payı taşıyıcıları (33 bayt, ~80 dB) nedeniyle yüksek çıkar;
