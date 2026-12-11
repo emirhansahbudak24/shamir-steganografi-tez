@@ -3,6 +3,9 @@ shadowweaver
 karsilastir
 testler/*_test
 araclar/pilot
+araclar/dogrula
+araclar/deney_surucu
+araclar/tepe_bellek
 *.o
 *.exe
 
@@ -14,3 +17,7 @@ output_resim/
 # (secim.csv ve hazirlik.txt depodadır)
 input_resim/bossbase/tasiyici/
 input_resim/bossbase/gizli/
+
+# dogrula.csv pilot.csv ile birebir aynıdır (make deney && ./araclar/dogrula 10 ile yeniden üretilir)
+sonuclar/dogrula.csv
+sonuclar/dogrula_tasiyici.csv
