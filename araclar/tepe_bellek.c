@@ -7,7 +7,7 @@
  * ihtiyaç duyduğu bellektir (deney sürücüsünün 26 MB'lık havuzu ölçüme karışmaz).
  *
  * Kullanım:  ./araclar/tepe_bellek <dogrudan|hibrit> <boyut> <k> <n> <tekrar>
- * Çıktı (stdout): tasiyici_sayisi,tohum   (araclar/tepe_bellek.sh bunu bellek.csv'ye yazar)
+ * Çıktı (stdout): tohum,tasiyici_sayisi   (araclar/tepe_bellek.sh bunu bellek.csv'ye yazar)
  * Derleme (kod klasöründe):
  *   gcc -std=c11 -Wall -O2 -g -Wno-unused-result -D_POSIX_C_SOURCE=199309L -I. -o araclar/tepe_bellek araclar/tepe_bellek.c kosu.c bellek.c hibrit.c aes.c sss_polinom.c lagrange.c moduler_aritmetik.c stego_encode.c stego_decode.c psnr.c gurultu.c deney.c -lcrypto -lm */
 #include <stdio.h>
@@ -55,7 +55,7 @@ int main(int argc, char** argv) {
         fprintf(stderr, "KOSU BASARISIZ\n");
         return 1;
     }
-    printf("%d,%d\n", s.tasiyici_sayisi, tohum);
+    printf("%d,%d\n", tohum, s.tasiyici_sayisi);   /* bellek.csv sütun sırası: tohum, tasiyici_sayisi */
 
     for (int i = ilk; i < ilk + sayi; i++) stbi_image_free(havuz[i]);
     stbi_image_free(gizli);
