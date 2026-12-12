@@ -45,13 +45,17 @@ pilot: klasorler araclar/pilot.c $(TUM) *.h
 #   ./araclar/dogrula 10           bellek içi kodun pilotu birebir ürettiğinin kontrolü (önce pilot çalışmış olmalı)
 #   ./araclar/deney_surucu 30      asıl deney: 1.440 koşu -> sonuclar/deney.csv, deney_tasiyici.csv, deney_ozet.txt
 #   bash araclar/tepe_bellek.sh 5  tepe bellek (Valgrind Massif, --stacks=yes) -> sonuclar/bellek.csv
-deney: klasorler araclar/dogrula araclar/deney_surucu araclar/tepe_bellek
+#   ./araclar/tek_kosu hibrit 320 3 5 1 0.15     tek koşu gösterimi (yöntem boyut k n tekrar σ; görseller output_resim/tek_*.png)
+deney: klasorler araclar/dogrula araclar/deney_surucu araclar/tepe_bellek araclar/tek_kosu
 
 araclar/dogrula: araclar/dogrula.c $(TUM) *.h
 	$(CC) $(CFLAGS) -I. -o $@ araclar/dogrula.c $(TUM) $(CRYPTO) $(LDLIBS)
 
 araclar/deney_surucu: araclar/deney_surucu.c $(TUM) *.h
 	$(CC) $(CFLAGS) -I. -o $@ araclar/deney_surucu.c $(TUM) $(CRYPTO) $(LDLIBS)
+
+araclar/tek_kosu: araclar/tek_kosu.c $(TUM) *.h
+	$(CC) $(CFLAGS) -I. -o $@ araclar/tek_kosu.c $(TUM) $(CRYPTO) $(LDLIBS)
 
 # -g: Massif raporunda belleğin ayrıldığı dosya ve satır görünür
 araclar/tepe_bellek: araclar/tepe_bellek.c $(TUM) *.h
@@ -112,7 +116,7 @@ klasorler:
 # derlenmiş programları ve ara görselleri siler (sonuclar/ klasörüne dokunmaz)
 temizle:
 	rm -f shadowweaver karsilastir testler/*_test
-	rm -f araclar/pilot araclar/dogrula araclar/deney_surucu araclar/tepe_bellek
+	rm -f araclar/pilot araclar/dogrula araclar/deney_surucu araclar/tepe_bellek araclar/tek_kosu
 	rm -f ara_resim/*.png output_resim/*.png
 
 .PHONY: all test test_bossbase pilot deney klasorler temizle

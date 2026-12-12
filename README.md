@@ -4,7 +4,7 @@ KTÜ YBS bitirme projesi · Emirhan ŞAHBUDAK (435819) · Danışman: Mustafa Bi
 
 Deneyin veri toplama aracıdır. Yöntem: A3 yöntem planı (Bölüm 3) ve danışman geri bildirimi.
 İlk sürüm (mod 251 Shamir, RGB, 2 bit LSB) `v0.1-a3` etiketinde korunmaktadır.
-Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3`, Aşama 3 (gürültü ve kurtarılabilirlik) `v0.4`, Aşama 4 (BOSSbase hazırlığı ve ön deneme) `v0.5`, Aşama 5 (bellek içi deney, 1.440 koşu, tepe bellek) `v0.6` etiketindedir.
+Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3`, Aşama 3 (gürültü ve kurtarılabilirlik) `v0.4`, Aşama 4 (BOSSbase hazırlığı ve ön deneme) `v0.5`, Aşama 5 (bellek içi deney, 1.440 koşu, tepe bellek) `v0.6`, Aşama 6 (istatistik analizi; A4 raporu Bölüm 5) `v0.7` etiketindedir.
 
 ## Durum
 
@@ -15,7 +15,45 @@ Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3`, Aşama 3 
 | 3 | Gauss gürültüsü (Box-Muller), BER, kurtarılan PSNR, tohumlu pay seçimi | ✔ v0.4 |
 | 4 | BOSSbase hazırlığı (100 taşıyıcı, 30 ayrık gizli görsel), ön deneme (720 koşu): PSNR 51,14 dB kontrolü, σ = {0; 0,10; 0,15; 0,20} kararı | ✔ v0.5 |
 | 5 | Bellek içi boru hattı (pilotla birebir), toplu deney (1.440 koşu), gecikme, PSNR/MSE, tepe bellek (Massif, `--stacks=yes`) | ✔ v0.6 |
-| 6 | İstatistik analizi (Python, SciPy) | — |
+| 6 | İstatistik analizi (Python, SciPy): Wilcoxon, Mann-Whitney U, Holm, Cliff's δ; 6 tablo, 5 şekil | ✔ v0.7 |
+
+## v0.6 → v0.7: istatistik analizi (Aşama 6)
+
+| Dosya | Görev |
+|---|---|
+| `analiz/analiz.py` | Bütün tablolar, testler ve şekiller (A4 raporu Bölüm 5). Girdi: `deney.csv`, `deney_tasiyici.csv`, `bellek.csv` |
+| `sonuclar/analiz/rapor.txt` | Bütün tablolar ve test sonuçları, düz metin |
+| `sonuclar/analiz/tablo1–6_*.csv` | Aynı tablolar, makinece okunur (tablo1 gömme ve gecikme, tablo2 taşıyıcı başına PSNR–doluluk, tablo3 Aile 1 testleri, tablo4 Aile 2 testleri, tablo5 kurtarma ve çökme, tablo6 tepe bellek) |
+| `sonuclar/analiz/sekil1–5_*.png` | Şekiller (300 dpi, 16 cm genişlik) |
+| `araclar/tek_kosu.c` | Tek koşu gösterimi: bir koşuyu adım adım yazdırır, görselleri `output_resim/tek_*.png` olarak kaydeder; sonuçları `deney.csv` ile aynıdır |
+| `araclar/tepe_bellek.c` | Düzeltme: `bellek.csv`'de tohum ve taşıyıcı sayısı sütunları yer değiştirmişti; Massif yeniden çalıştırıldı |
+
+```sh
+~/tez_venv/bin/pip install pandas scipy matplotlib   # bir kez
+~/tez_venv/bin/python analiz/analiz.py              # birkaç saniye; çıktılar sonuclar/analiz/
+make deney && ./araclar/tek_kosu hibrit 320 3 5 1 0.15
+```
+
+Analiz planı (A3 3.5 ve A3 geri bildirimi; testler iki yönlü, α = 0,05):
+- **H1a gömme maliyeti:** koşu başına toplam değişen piksel (σ = 0), eşleşmiş Wilcoxon. Taşıyıcı başına PSNR yalnızca
+  doluluk oranına bağlı olduğundan (danışman yorumu 23) doluluk oranıyla ve analitik değerle betimleyici raporlanır.
+- **H1b gecikme:** gömme + çıkarma süresi (σ = 0), Mann-Whitney U.
+- **H1c kurtarılabilirlik:** BER, eşleşmiş Wilcoxon (σ = 0,10 / 0,15 / 0,20; farkı sıfır çiftler çıkarılır, hepsi sıfırsa p = 1).
+  Hibrit çökme oranı (BER > 0,40) teorik değer 1 − (1 − p)^(256k + 128) ile birlikte betimleyici.
+- Holm: Aile 1 (H1a + H1b) 12, Aile 2 (H1c) 18 karşılaştırma. Etki büyüklüğü: medyan fark ve Cliff's δ (> 0: doğrudan büyük).
+
+Sonuçlar (ayrıntı `sonuclar/analiz/rapor.txt`):
+
+| Hipotez | Holm sonrası anlamlı | δ |
+|---|---|---|
+| H1a değişen piksel | 6 / 6 | her senaryoda +1,00 |
+| H1b gecikme | 6 / 6 | her senaryoda +1,00 |
+| H1c BER, σ = 0,10 | 3 / 6 | +0,30 … +0,93 |
+| H1c BER, σ = 0,15 | 4 / 6 | −0,47 … −0,20 |
+| H1c BER, σ = 0,20 | 6 / 6 | her senaryoda −1,00 |
+
+- Taşıyıcı başına PSNR: 3.870 taşıyıcıda ölçülen ile analitik değer arasındaki en büyük fark 0,02 dB; tam dolu taşıyıcıda 51,14 dB.
+- Tepe bellek ≈ 567 KB × taşıyıcı sayısı − 72 KB (R² = 0,999); tekrarlar arasında en büyük std 20 KB.
 
 ## v0.5 → v0.6: asıl deney (Aşama 5)
 
@@ -57,12 +95,12 @@ Sonuçlar (30 tekrar, medyan; ayrıntı `sonuclar/deney_ozet.txt`):
 
 | Senaryo | Taşıyıcı (D / H) | Değişen piksel (D / H) | Gömme ms (D / H) | Çıkarma ms (D / H) | Tepe bellek KB (D / H) |
 |---|---|---|---|---|---|
-| 32×32 (3,5) | 5 / 6 | 20.500 / 4.806 | 0,196 / 0,079 | 0,026 / 0,016 | 2.722 / 3.363 |
-| 32×32 (5,8) | 8 / 9 | 32.739 / 5.186 | 0,483 / 0,114 | 0,044 / 0,026 | 4.261 / 4.893 |
-| 100×100 (3,5) | 5 / 6 | 199.923 / 40.700 | 1,137 / 0,107 | 0,246 / 0,049 | 2.810 / 3.399 |
-| 100×100 (5,8) | 8 / 9 | 320.178 / 41.112 | 3,850 / 0,228 | 0,459 / 0,064 | 4.397 / 4.934 |
+| 32×32 (3,5) | 5 / 6 | 20.500 / 4.806 | 0,196 / 0,079 | 0,026 / 0,016 | 2.721 / 3.363 |
+| 32×32 (5,8) | 8 / 9 | 32.739 / 5.186 | 0,483 / 0,114 | 0,044 / 0,026 | 4.259 / 4.893 |
+| 100×100 (3,5) | 5 / 6 | 199.923 / 40.700 | 1,137 / 0,107 | 0,246 / 0,049 | 2.809 / 3.399 |
+| 100×100 (5,8) | 8 / 9 | 320.178 / 41.112 | 3,850 / 0,228 | 0,459 / 0,064 | 4.392 / 4.929 |
 | 320×320 (3,5) | 20 / 9 | 2.048.252 / 410.496 | 11,523 / 0,645 | 2,482 / 0,398 | 11.380 / 5.296 |
-| 320×320 (5,8) | 32 / 12 | 3.277.023 / 410.888 | 37,924 / 0,759 | 4,297 / 0,410 | 18.010 / 6.833 |
+| 320×320 (5,8) | 32 / 12 | 3.277.023 / 410.888 | 37,924 / 0,759 | 4,297 / 0,410 | 18.010 / 6.832 |
 
 Birebir kurtarma (SHA-256 eşleşmesi, 30 koşuda):
 
@@ -73,12 +111,12 @@ Birebir kurtarma (SHA-256 eşleşmesi, 30 koşuda):
 | 0,15 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | 0,20 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 
-(D: doğrudan, H: hibrit.) Gözlemler (istatistiksel sınama Aşama 6'da):
+(D: doğrudan, H: hibrit; tepe bellek sütunu düzeltilmiş `bellek.csv` ile.) Gözlemler (istatistiksel sınama: v0.7):
 - Hibrit yöntem her senaryoda 4–8 kat daha az piksel değiştirir ve her senaryoda daha hızlıdır (gömmede 2,5–50 kat):
   doğrudan yöntemde Shamir her bayta (bayt × n × k işlem), hibritte yalnızca 32 baytlık anahtara uygulanır.
 - Taşıyıcı sayısı ve tepe bellek aynı kesişimi gösterir: 32×32 ve 100×100'de hibrit 1 taşıyıcı (%12–24 bellek) fazla,
-  320×320'de 2,2–2,7 kat az taşıyıcı ve 2,1–2,6 kat az bellek. Tepe bellek ≈ taşıyıcı sayısı × 512 KB (orijinal ve stego kopyası)
-  artı ~200 KB; tekrarlar arasında değişmez (en büyük std 18 KB), A3 3.5 gereği betimleyici raporlanır.
+  320×320'de 2,2–2,7 kat az taşıyıcı ve 2,1–2,6 kat az bellek. Tepe bellek ≈ 567 KB × taşıyıcı sayısı − 72 KB
+  (R² = 0,999; v0.7 analizi); tekrarlar arasında neredeyse değişmez (en büyük std 20 KB), A3 3.5 gereği betimleyici raporlanır.
 - σ = 0,15 ve 0,20'de iki yöntem de birebir kurtaramaz; doğrudan yöntem kademeli bozulur (medyan BER %0,8–1,6 ve %11–19),
   hibrit çöker (medyan BER %25–50: anahtar ya da nonce'taki tek bit hatası görselin tamamını kaybettirir).
 - Koşu düzeyindeki ortalama PSNR hibritte, neredeyse boş anahtar payı taşıyıcıları (33 bayt, ~80 dB) nedeniyle yüksek çıkar;
@@ -275,7 +313,7 @@ make            # shadowweaver (menü) ve karsilastir
 make test       # 17 test dosyası (BOSSbase gerekmez; gurultulu_kurtarma ~20 sn)
 make test_bossbase  # bellek içi boru hattı testleri (Aşama 5; BOSSbase havuzu gerekir)
 make pilot      # Aşama 4 ön deneme programı
-make deney      # Aşama 5 araçları: dogrula, deney_surucu, tepe_bellek
+make deney      # Aşama 5 araçları: dogrula, deney_surucu, tepe_bellek, tek_kosu
 make temizle    # derlenmiş programları ve ara_resim/, output_resim/ içeriğini siler (sonuclar/ kalır)
 ./shadowweaver
 ./karsilastir input_resim/mona_320.png output_resim/sss_decode_image.png
@@ -304,7 +342,8 @@ Menü:
 | `deney.c` | Pay seçimi, yöntemlerin stego dosyalarına gürültü |
 | `bellek.c` | Taşıyıcı havuzu, bellekte gömme/çıkarma, iki yöntemin bellek içi paylaştırma ve kurtarması |
 | `kosu.c` | Bir deney koşusu (bellekte): gömme, kalite, gürültü, kurtarma, ölçüm ve süre |
-| `araclar/` | `bossbase_hazirla.py` (BOSSbase hazırlığı), `pilot.c` (ön deneme), `dogrula.c` (bellek içi = dosya tabanlı), `deney_surucu.c` (asıl deney), `tepe_bellek.c` / `.sh` (Massif) |
+| `araclar/` | `bossbase_hazirla.py` (BOSSbase hazırlığı), `pilot.c` (ön deneme), `dogrula.c` (bellek içi = dosya tabanlı), `deney_surucu.c` (asıl deney), `tepe_bellek.c` / `.sh` (Massif), `tek_kosu.c` (tek koşu gösterimi) |
+| `analiz/` | `analiz.py`: istatistik analizi, tablolar ve şekiller → `sonuclar/analiz/` |
 | `sonuclar/` | Ham CSV çıktıları ve özetler |
 | `menu.c`, `main.c` | Etkileşimli menü (0–9) |
 | `karsilastir.c` | İki görseli bayt bayt karşılaştırma aracı |
