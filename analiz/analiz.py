@@ -11,9 +11,10 @@ Girdi (deney_surucu ve tepe_bellek.sh çıktıları):
 Gerekenler: pandas, scipy, matplotlib  (~/tez_venv/bin/pip install pandas scipy matplotlib)
 
 Testler (iki yönlü, alfa = 0,05; A3 3.5):
-    H1a görsel kalite : koşu düzeyinde ortalama PSNR (σ = 0), eşleşmiş Wilcoxon işaretli sıralar
+    H1a gömme maliyeti: koşu başına toplam değişen piksel (σ = 0), eşleşmiş Wilcoxon işaretli sıralar
+                        (A3 geri bildirimi 23: PSNR örtü başına doluluk oranıyla betimleyici raporlanır, Tablo 2)
     H1b gecikme       : gömme + çıkarma süresi (σ = 0), Mann-Whitney U
-    Aile 1 (Holm)     : 2 eşik × 3 boyut × 2 ölçüt (PSNR, gecikme) = 12 karşılaştırma
+    Aile 1 (Holm)     : 2 eşik × 3 boyut × 2 ölçüt (değişen piksel, gecikme) = 12 karşılaştırma
     H1c kurtarılabilirlik: BER, eşleşmiş Wilcoxon (pilot sonrası karar), σ = 0,10 / 0,15 / 0,20
     Aile 2 (Holm)     : 2 eşik × 3 boyut × 3 σ = 18 karşılaştırma; σ = 0 kontrol, ailede değil
     Etki büyüklüğü    : medyan fark (doğrudan − hibrit) ve Cliff's delta (> 0: doğrudan büyük)
@@ -181,11 +182,11 @@ yaz(f"Ölçülen ile analitik PSNR arasındaki en büyük mutlak fark: {t2.fark_
 
 # ---------------------------------------------------------------- Aile 1: H1a (PSNR) ve H1b (gecikme)
 yaz()
-yaz("TABLO 3. Aile 1 — H1a görsel kalite (ort. PSNR, eşleşmiş Wilcoxon) ve H1b gecikme (gömme + çıkarma, "
+yaz("TABLO 3. Aile 1 — H1a gömme maliyeti (değişen piksel, eşleşmiş Wilcoxon) ve H1b gecikme (gömme + çıkarma, "
     "Mann-Whitney U); σ = 0, 30 çift; Holm m = 12")
 yaz("-" * 100)
 aile1 = []
-for olcut, sutun, test in [("PSNR", "ort_psnr", "Wilcoxon"), ("Gecikme", "toplam_ms", "Mann-Whitney U")]:
+for olcut, sutun, test in [("Piksel", "degisen_piksel", "Wilcoxon"), ("Gecikme", "toplam_ms", "Mann-Whitney U")]:
     for boyut in BOYUTLAR:
         for k, n in ESIKLER:
             d, h = eslestir(deney, boyut, k, n, 0.0, sutun)
@@ -204,14 +205,14 @@ aile1 = pd.DataFrame(aile1)
 aile1["p_holm"] = holm(aile1.p)
 aile1["anlamli"] = aile1.p_holm < ALFA
 aile1["etki"] = aile1.cliffs_delta.map(cliff_buyukluk)
-aile1.to_csv(CIKTI / "tablo3_aile1_psnr_gecikme.csv", index=False)
+aile1.to_csv(CIKTI / "tablo3_aile1_piksel_gecikme.csv", index=False)
 yaz(f"{'Ölçüt':<9}{'Senaryo':<16}{'Medyan D':>11}{'Medyan H':>11}{'Fark D−H':>11}{'İstat.':>9}"
     f"{'p':>11}{'p (Holm)':>11}{'δ':>7}  Etki")
 for _, r in aile1.iterrows():
-    birim = 2 if r.olcut == "PSNR" else 3
+    birim = 0 if r.olcut == "Piksel" else 3
     yaz(f"{r.olcut:<9}{r.senaryo:<16}{r.medyan_dogrudan:>11.{birim}f}{r.medyan_hibrit:>11.{birim}f}"
         f"{r.medyan_fark:>11.{birim}f}{r.istatistik:>9.1f}{r.p:>11.2e}{r.p_holm:>11.2e}{r.cliffs_delta:>7.2f}  {r.etki}")
-yaz("(PSNR için birim dB, gecikme için ms. D: doğrudan, H: hibrit. δ > 0: doğrudan büyük.)")
+yaz("(Piksel: koşu başına değişen piksel; gecikme: ms. D: doğrudan, H: hibrit. δ > 0: doğrudan büyük.)")
 
 # ---------------------------------------------------------------- Aile 2: H1c (BER)
 yaz()
