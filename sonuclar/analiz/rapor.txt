@@ -33,22 +33,22 @@ TABLO 2. Taşıyıcı başına PSNR ve doluluk oranı (σ = 0; ölçülen ortala
     1.0000  Hibrit    paket          180   51.14 ± 0.01     51.14   -0.00
 Ölçülen ile analitik PSNR arasındaki en büyük mutlak fark: 0.02 dB (3870 taşıyıcı).
 
-TABLO 3. Aile 1 — H1a görsel kalite (ort. PSNR, eşleşmiş Wilcoxon) ve H1b gecikme (gömme + çıkarma, Mann-Whitney U); σ = 0, 30 çift; Holm m = 12
+TABLO 3. Aile 1 — H1a gömme maliyeti (değişen piksel, eşleşmiş Wilcoxon) ve H1b gecikme (gömme + çıkarma, Mann-Whitney U); σ = 0, 30 çift; Holm m = 12
 ----------------------------------------------------------------------------------------------------
 Ölçüt    Senaryo            Medyan D   Medyan H   Fark D−H   İstat.          p   p (Holm)      δ  Etki
-PSNR     32×32 (3,5)           66.19      78.59     -12.40      0.0   1.86e-09   1.12e-08  -1.00  büyük
-PSNR     32×32 (5,8)           66.20      79.46     -13.26      0.0   1.86e-09   1.12e-08  -1.00  büyük
-PSNR     100×100 (3,5)         56.30      76.95     -20.65      0.0   1.86e-09   1.12e-08  -1.00  büyük
-PSNR     100×100 (5,8)         56.29      78.37     -22.08      0.0   1.86e-09   1.12e-08  -1.00  büyük
-PSNR     320×320 (3,5)         53.40      68.81     -15.41      0.0   1.86e-09   1.12e-08  -1.00  büyük
-PSNR     320×320 (5,8)         53.40      71.88     -18.49      0.0   1.86e-09   1.12e-08  -1.00  büyük
+Piksel   32×32 (3,5)           20500       4806      15692      0.0   1.86e-09   1.12e-08   1.00  büyük
+Piksel   32×32 (5,8)           32739       5186      27554      0.0   1.86e-09   1.12e-08   1.00  büyük
+Piksel   100×100 (3,5)        199923      40700     159211      0.0   1.86e-09   1.12e-08   1.00  büyük
+Piksel   100×100 (5,8)        320178      41112     278964      0.0   1.86e-09   1.12e-08   1.00  büyük
+Piksel   320×320 (3,5)       2048252     410496    1637898      0.0   1.86e-09   1.12e-08   1.00  büyük
+Piksel   320×320 (5,8)       3277023     410888    2866031      0.0   1.86e-09   1.12e-08   1.00  büyük
 Gecikme  32×32 (3,5)           0.223      0.095      0.129    900.0   3.02e-11   3.62e-10   1.00  büyük
 Gecikme  32×32 (5,8)           0.528      0.140      0.389    900.0   3.02e-11   3.62e-10   1.00  büyük
 Gecikme  100×100 (3,5)         1.381      0.157      1.224    900.0   3.02e-11   3.62e-10   1.00  büyük
 Gecikme  100×100 (5,8)         4.289      0.291      3.998    900.0   3.02e-11   3.62e-10   1.00  büyük
 Gecikme  320×320 (3,5)        13.932      1.049     12.884    900.0   3.02e-11   3.62e-10   1.00  büyük
 Gecikme  320×320 (5,8)        42.321      1.172     41.149    900.0   3.02e-11   3.62e-10   1.00  büyük
-(PSNR için birim dB, gecikme için ms. D: doğrudan, H: hibrit. δ > 0: doğrudan büyük.)
+(Piksel: koşu başına değişen piksel; gecikme: ms. D: doğrudan, H: hibrit. δ > 0: doğrudan büyük.)
 
 TABLO 4. Aile 2 — H1c kurtarılabilirlik (BER, eşleşmiş Wilcoxon; sıfır farklar atılır); 30 çift; Holm m = 18
 ----------------------------------------------------------------------------------------------------
