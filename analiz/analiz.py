@@ -6,6 +6,8 @@ Girdi (deney_surucu ve tepe_bellek.sh çıktıları):
     sonuclar/analiz/rapor.txt          bütün tablolar ve testler (A4 Bölüm 5 için)
     sonuclar/analiz/*.csv              aynı tablolar, makinece okunur
     sonuclar/analiz/sekil*.png         şekiller (A4 genişliği, 16 cm)
+v0.8 (A4 geri bildirimi): Tablo 1'e beklenen değişen piksel (gömülen bayt × 4) sütunu; Tablo 7 ve Şekil 6
+    (σ = 0,15'te hibrit BER'in iki tepeli dağılımı: çökmeyen ve çöken koşular ayrı); Tablo 8: bit hatası modeli ile ölçülen
 Çalıştırma (proje klasöründe):
     ~/tez_venv/bin/python analiz/analiz.py
 Gerekenler: pandas, scipy, matplotlib  (~/tez_venv/bin/pip install pandas scipy matplotlib)
@@ -141,26 +143,35 @@ yaz("Eşleşme kontrolü: her tekrarda doğrudan ve hibrit koşu aynı taşıyı
 yaz()
 yaz("TABLO 1. Gömme maliyeti ve işlem gecikmesi (σ = 0, 30 koşu; medyan [Ç1–Ç3])")
 yaz("-" * 100)
+# Rastgele baytlar LSB'ye yazıldığında her bit pikseli 1/2 olasılıkla değiştirir: beklenen değişen piksel = bayt × 8 × 1/2
+gomulen = tasiyici.groupby(["yontem", "boyut", "k", "tekrar"]).gomulen_bayt.sum()
+assert (gomulen.groupby(["yontem", "boyut", "k"]).nunique() == 1).all(), "gömülen bayt tekrarlar arasında sabit olmalı"
+gomulen = gomulen.groupby(["yontem", "boyut", "k"]).first()
 t1 = []
 for boyut in BOYUTLAR:
     for k, n in ESIKLER:
         for y in YONTEMLER:
             a = deney[(deney.yontem == y) & (deney.boyut == boyut) & (deney.k == k) & (deney.sigma == 0)]
             satir = {"senaryo": senaryo_adi(boyut, k, n), "boyut": boyut, "k": k, "n": n, "yontem": y,
-                     "tasiyici_sayisi": int(a.tasiyici_sayisi.iloc[0])}
+                     "tasiyici_sayisi": int(a.tasiyici_sayisi.iloc[0]),
+                     "gomulen_bayt": int(gomulen[(y, boyut, k)]),
+                     "beklenen_degisen_piksel": 4 * int(gomulen[(y, boyut, k)])}
             for s in ["degisen_piksel", "ort_psnr", "ort_mse", "gomme_ms", "cikarma_ms", "toplam_ms"]:
                 m, q1, q3 = ceyrekler(a[s])
                 satir[s + "_medyan"], satir[s + "_c1"], satir[s + "_c3"] = m, q1, q3
             t1.append(satir)
 t1 = pd.DataFrame(t1)
 t1.to_csv(CIKTI / "tablo1_gomme_gecikme.csv", index=False)
-yaz(f"{'Senaryo':<16}{'Yöntem':<10}{'Taş.':>5}{'Değişen piksel':>16}{'Ort. PSNR dB':>14}"
+yaz(f"{'Senaryo':<16}{'Yöntem':<10}{'Taş.':>5}{'Beklenen':>11}{'Değişen piksel':>16}{'Ort. PSNR dB':>14}"
     f"{'Ort. MSE':>11}{'Gömme ms':>24}{'Çıkarma ms':>22}")
 for _, r in t1.iterrows():
-    yaz(f"{r.senaryo:<16}{YONTEM_AD[r.yontem]:<10}{r.tasiyici_sayisi:>5}{r.degisen_piksel_medyan:>16,.0f}"
+    yaz(f"{r.senaryo:<16}{YONTEM_AD[r.yontem]:<10}{r.tasiyici_sayisi:>5}{r.beklenen_degisen_piksel:>11,}{r.degisen_piksel_medyan:>16,.0f}"
         f"{r.ort_psnr_medyan:>14.2f}{r.ort_mse_medyan:>11.5f}"
         f"{f'{r.gomme_ms_medyan:.3f} [{r.gomme_ms_c1:.3f}–{r.gomme_ms_c3:.3f}]':>24}"
         f"{f'{r.cikarma_ms_medyan:.3f} [{r.cikarma_ms_c1:.3f}–{r.cikarma_ms_c3:.3f}]':>22}")
+sapma = 100 * (t1.degisen_piksel_medyan / t1.beklenen_degisen_piksel - 1)
+yaz(f"Beklenen: gömülen bayt × 4 (her gizli bit pikseli 1/2 olasılıkla değiştirir). Ölçülen medyanın beklenenden sapması "
+    f"%{sapma.min():.2f} ile %{sapma.max():.2f} arasında.")
 
 # ---------------------------------------------------------------- T2: taşıyıcı başına PSNR ve doluluk
 yaz()
@@ -299,6 +310,83 @@ egim, kesen = np.polyfit(t6.tasiyici_sayisi, t6.tepe_ort, 1)
 r2 = np.corrcoef(t6.tasiyici_sayisi, t6.tepe_ort)[0, 1] ** 2
 yaz(f"Doğrusal uyum (12 senaryo ortalaması): tepe bellek ≈ {egim:.1f} KB × taşıyıcı sayısı {kesen:+.1f} KB (R² = {r2:.4f}).")
 
+# ---------------------------------------------------------------- T7: σ > 0'da BER dağılımı (hibrit iki tepeli)
+yaz()
+yaz("TABLO 7. Gürültü altında BER dağılımı: hibrit koşular çökmeyen (BER ≤ 0,40) ve çöken (BER > 0,40) olarak ayrı; "
+    "doğrudan yöntem tek grup (30 koşu; medyan [en küçük–en büyük])")
+yaz("-" * 100)
+t7 = []
+for sigma in SIGMALAR[1:]:
+    for boyut in BOYUTLAR:
+        for k, n in ESIKLER:
+            a = deney[(deney.boyut == boyut) & (deney.k == k) & np.isclose(deney.sigma, sigma)]
+            d = a[a.yontem == "dogrudan"].ber
+            h = a[a.yontem == "hibrit"]
+            ok, cok = h[~h.cokme].ber, h[h.cokme].ber
+            f = lambda v, fn: float(fn(v)) if len(v) else np.nan
+            t7.append({"sigma": sigma, "senaryo": senaryo_adi(boyut, k, n),
+                       "dogrudan_medyan": f(d, np.median), "dogrudan_min": f(d, np.min), "dogrudan_max": f(d, np.max),
+                       "hibrit_cokmeyen_n": len(ok), "hibrit_cokmeyen_medyan": f(ok, np.median),
+                       "hibrit_cokmeyen_min": f(ok, np.min), "hibrit_cokmeyen_max": f(ok, np.max),
+                       "hibrit_coken_n": len(cok), "hibrit_coken_medyan": f(cok, np.median),
+                       "hibrit_coken_min": f(cok, np.min), "hibrit_coken_max": f(cok, np.max)})
+t7 = pd.DataFrame(t7)
+t7.to_csv(CIKTI / "tablo7_ber_dagilimi.csv", index=False)
+
+
+def yuzde_araligi(m, a, b):
+    return "—" if np.isnan(m) else f"{100 * m:.4f} [{100 * a:.4f}–{100 * b:.4f}]"
+
+
+yaz(f"{'σ':>5}  {'Senaryo':<16}{'Doğrudan BER %':>30}{'Hibrit çökmeyen: n, BER %':>38}{'Hibrit çöken: n, BER %':>37}")
+for _, r in t7.iterrows():
+    yaz(f"{r.sigma:>5.2f}  {r.senaryo:<16}{yuzde_araligi(r.dogrudan_medyan, r.dogrudan_min, r.dogrudan_max):>30}"
+        f"{r.hibrit_cokmeyen_n:>6}/30 {yuzde_araligi(r.hibrit_cokmeyen_medyan, r.hibrit_cokmeyen_min, r.hibrit_cokmeyen_max):>28}"
+        f"{r.hibrit_coken_n:>5}/30 {yuzde_araligi(r.hibrit_coken_medyan, r.hibrit_coken_min, r.hibrit_coken_max):>28}")
+h15 = deney[(deney.yontem == "hibrit") & np.isclose(deney.sigma, 0.15)]
+yaz(f"σ = 0,15'te hibrit: çökmeyen koşuların en büyük BER'i %{100 * h15[~h15.cokme].ber.max():.4f}, çöken koşuların en "
+    f"küçük BER'i %{100 * h15[h15.cokme].ber.min():.3f}; bu ikisi arasında hiç koşu yok.")
+
+# ---------------------------------------------------------------- T8: bit hatası modeli ile ölçülen (A5 tartışması)
+yaz()
+yaz("TABLO 8. Bit hatası modelinin öngördüğü ve ölçülen değerler (30 koşu). Model: her gizli bit bağımsız olarak p(σ) "
+    "olasılığıyla çevrilir. Birebir kurtarma: doğrudan (1 − p)^(8kB), hibrit (1 − p)^(8(16 + B) + 256k + 128); "
+    "çökme: 1 − (1 − p)^(256k + 128); σ = 0,15'te öngörülen δ = 1 − 2 × (ölçülen çökme oranı)")
+yaz("-" * 100)
+t8 = []
+for sigma in [0.10, 0.15]:
+    p_bit = bit_hata_olasiligi(sigma)
+    for boyut in BOYUTLAR:
+        bayt = boyut * boyut
+        for k, n in ESIKLER:
+            a = deney[(deney.boyut == boyut) & (deney.k == k) & np.isclose(deney.sigma, sigma)]
+            d_, h_ = a[a.yontem == "dogrudan"], a[a.yontem == "hibrit"]
+            d_ber, h_ber = eslestir(deney, boyut, k, n, sigma, "ber")
+            t8.append({"sigma": sigma, "senaryo": senaryo_adi(boyut, k, n),
+                       "birebir_dogrudan_olculen": int(d_.sha256_esit.sum()),
+                       "birebir_dogrudan_model": 30 * (1 - p_bit) ** (8 * k * bayt),
+                       "birebir_hibrit_olculen": int(h_.sha256_esit.sum()),
+                       "birebir_hibrit_model": 30 * (1 - p_bit) ** (8 * (16 + bayt) + 256 * k + 128),
+                       "cokme_olculen": int(h_.cokme.sum()),
+                       "cokme_model": 30 * (1 - (1 - p_bit) ** (256 * k + 128)),
+                       "delta_olculen": cliffs_delta(d_ber, h_ber),
+                       "delta_cokmeden": 1 - 2 * h_.cokme.mean() if sigma >= 0.15 else np.nan})
+t8 = pd.DataFrame(t8)
+t8.to_csv(CIKTI / "tablo8_model_olculen.csv", index=False)
+yaz(f"{'σ':>5}  {'Senaryo':<16}{'Birebir D (ölç./model)':>24}{'Birebir H (ölç./model)':>24}{'Çökme (ölç./model)':>21}"
+    f"{'δ ölçülen':>11}{'1−2·çökme':>11}")
+for _, r in t8.iterrows():
+    yaz(f"{r.sigma:>5.2f}  {r.senaryo:<16}{f'{r.birebir_dogrudan_olculen} / {r.birebir_dogrudan_model:.1f}':>24}"
+        f"{f'{r.birebir_hibrit_olculen} / {r.birebir_hibrit_model:.1f}':>24}{f'{r.cokme_olculen} / {r.cokme_model:.1f}':>21}"
+        f"{r.delta_olculen:>11.2f}{'—' if np.isnan(r.delta_cokmeden) else f'{r.delta_cokmeden:.2f}':>11}")
+for k in [3, 5]:
+    hedef = np.log(2) / (256 * k + 128)
+    alt, ust = 0.10, 0.20
+    for _ in range(60):
+        orta = (alt + ust) / 2
+        alt, ust = (orta, ust) if bit_hata_olasiligi(orta) < hedef else (alt, orta)
+    yaz(f"Çökme olasılığının %50 olduğu gürültü (k = {k}): p = ln 2 / {256 * k + 128} = {hedef:.2e}, σ ≈ {alt:.3f}")
+
 yaz()
 yaz("ŞEKİL ALTYAZILARI (Word'de şeklin altına)")
 yaz("-" * 100)
@@ -311,6 +399,9 @@ yaz("Şekil 3. Gömme (a) ve çıkarma (b) süreleri (σ = 0, senaryo ve yöntem
 yaz("Şekil 4. Bit hata oranı (BER) ile gürültü düzeyi σ (senaryo, yöntem ve σ başına 30 koşu). "
     "Noktalar koşular, çizgiler medyandır; eşleşmiş koşular aynı gürültü dizisini kullanır.")
 yaz("Şekil 5. Tepe bellek (Valgrind Massif, --stacks=yes; σ = 0, senaryo ve yöntem başına 5 tekrar, ortalama ± standart sapma; 1 MB = 1024 KB).")
+yaz("Şekil 6. σ = 0,15'te koşu başına BER (senaryo ve yöntem başına 30 koşu; logaritmik eksen). Hibrit koşular iki "
+    "kümeye ayrılır: çökmeyen koşular (BER < %0,14) ve çöken koşular (BER ≈ %50); kesikli çizgi çökme eşiğidir (BER = %40). "
+    "Kalın çizgiler doğrudan yöntemde medyanı, hibritte her kümenin medyanını gösterir.")
 
 (CIKTI / "rapor.txt").write_text("\n".join(rapor_satirlari) + "\n", encoding="utf-8")
 
@@ -430,6 +521,36 @@ ax.set_xticks(range(len(SENARYOLAR)), ETIKET)
 ax.set_ylabel("Tepe bellek (MB)")
 ax.legend(loc="upper left")
 fig.savefig(CIKTI / "sekil5_tepe_bellek.png")
+plt.close(fig)
+
+# Şekil 6: σ = 0,15'te BER dağılımı (hibrit iki tepeli)
+fig, ax = plt.subplots(figsize=(GENISLIK, 3.2))
+for i, (b, k, n) in enumerate(SENARYOLAR):
+    a = deney[(deney.boyut == b) & (deney.k == k) & np.isclose(deney.sigma, 0.15)]
+    for j, y in enumerate(YONTEMLER):
+        x0 = i + (-0.18 if j == 0 else 0.18)
+        v = a[a.yontem == y]
+        ax.scatter(x0 + rng.uniform(-0.07, 0.07, len(v)), 100 * v.ber, s=8, color=RENK[y], alpha=0.55, lw=0,
+                   marker="o" if y == "dogrudan" else "^", label=YONTEM_AD[y] if i == 0 else None)
+        gruplar = [v.ber] if y == "dogrudan" else [v[~v.cokme].ber, v[v.cokme].ber]
+        for g in gruplar:
+            if len(g):
+                ax.hlines(100 * np.median(g), x0 - 0.13, x0 + 0.13, color=RENK[y], lw=2)
+    sayi = int(a[(a.yontem == "hibrit")].cokme.sum())
+    ax.text(i + 0.18, 95, f"{sayi}/30", ha="center", va="bottom", fontsize=8, color="0.3")
+ax.axhline(100 * COKME_ESIGI, color="0.5", lw=0.8, ls="--", zorder=0)
+ax.text(len(SENARYOLAR) - 0.5, 100 * COKME_ESIGI * 0.80, "çökme eşiği (BER = %40)", ha="right", va="top",
+        fontsize=8, color="0.35")
+ax.text(-0.62, 95, "hibrit çöken:", ha="right", va="bottom", fontsize=8, color="0.3")
+ax.set_yscale("log")
+ax.set_ylim(0.02, 160)
+ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",")))
+ax.set_yticks([0.05, 0.1, 0.5, 1, 5, 10, 50])
+ax.set_xticks(range(len(SENARYOLAR)), ETIKET)
+ax.margins(x=0.04)
+ax.set_ylabel("BER (%)")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, markerscale=1.8)
+fig.savefig(CIKTI / "sekil6_ber_dagilimi_s015.png")
 plt.close(fig)
 
 print(f"\nçıktılar: {CIKTI}")

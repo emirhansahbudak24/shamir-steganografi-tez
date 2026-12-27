@@ -4,7 +4,7 @@ KTÜ YBS bitirme projesi · Emirhan ŞAHBUDAK (435819) · Danışman: Mustafa Bi
 
 Deneyin veri toplama aracıdır. Yöntem: A3 yöntem planı (Bölüm 3) ve danışman geri bildirimi.
 İlk sürüm (mod 251 Shamir, RGB, 2 bit LSB) `v0.1-a3` etiketinde korunmaktadır.
-Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3`, Aşama 3 (gürültü ve kurtarılabilirlik) `v0.4`, Aşama 4 (BOSSbase hazırlığı ve ön deneme) `v0.5`, Aşama 5 (bellek içi deney, 1.440 koşu, tepe bellek) `v0.6`, Aşama 6 (istatistik analizi; A4 raporu Bölüm 5) `v0.7` etiketindedir.
+Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3`, Aşama 3 (gürültü ve kurtarılabilirlik) `v0.4`, Aşama 4 (BOSSbase hazırlığı ve ön deneme) `v0.5`, Aşama 5 (bellek içi deney, 1.440 koşu, tepe bellek) `v0.6`, Aşama 6 (istatistik analizi; A4 raporu Bölüm 5) `v0.7`, A4 geri bildirimi sonrası ek analizler (A5 raporu Bölüm 5 ve 6) `v0.8` etiketindedir.
 
 ## Durum
 
@@ -16,6 +16,20 @@ Aşama 1 (doğrudan yöntem) `v0.2`, Aşama 2 (hibrit yöntem) `v0.3`, Aşama 3 
 | 4 | BOSSbase hazırlığı (100 taşıyıcı, 30 ayrık gizli görsel), ön deneme (720 koşu): PSNR 51,14 dB kontrolü, σ = {0; 0,10; 0,15; 0,20} kararı | ✔ v0.5 |
 | 5 | Bellek içi boru hattı (pilotla birebir), toplu deney (1.440 koşu), gecikme, PSNR/MSE, tepe bellek (Massif, `--stacks=yes`) | ✔ v0.6 |
 | 6 | İstatistik analizi (Python, SciPy): Wilcoxon, Mann-Whitney U, Holm, Cliff's δ; 6 tablo, 5 şekil | ✔ v0.7 |
+| 7 | A4 geri bildirimi: beklenen değişen piksel, σ = 0,15'te BER dağılımı, bit hatası modeli ile karşılaştırma; toplam 8 tablo, 6 şekil | ✔ v0.8 |
+
+## v0.7 → v0.8: A4 geri bildirimi (Aşama 7)
+
+Deney verileri ve v0.7 testleri değişmemiştir; `analiz/analiz.py` üç ek çıktı üretir:
+
+| Dosya | İçerik |
+|---|---|
+| `sonuclar/analiz/tablo1_gomme_gecikme.csv` | Beklenen değişen piksel sütunu eklendi (gömülen bayt × 4) |
+| `sonuclar/analiz/tablo7_ber_dagilimi.csv`, `sekil6_ber_dagilimi_s015.png` | σ = 0,15'te hibrit BER dağılımı: çökmeyen ve çöken koşular ayrı |
+| `sonuclar/analiz/tablo8_model_olculen.csv` | Bit hatası modelinin öngördüğü birebir kurtarma ve çökme sayıları ile ölçülenler |
+
+- σ = 0,15'te hibrit BER iki tepelidir: çökmeyen koşularda %0,04–0,13, çökenlerde %48,8–51,5; arada koşu yoktur.
+- Çökme oranı (3,5) için 48/90 (%53,3; model %53,7), (5,8) için 66/90 (%73,3; model %70,1).
 
 ## v0.6 → v0.7: istatistik analizi (Aşama 6)
 
